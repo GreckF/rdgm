@@ -26,6 +26,17 @@ static func font() -> Font:
 	return _font
 
 
+## Multiplier for text drawn in the world (names over cars, damage
+## numbers) so it stays readable when the world is shrunk onto a phone.
+## Set by GameUI from the screen size; 1.0 on desktop.
+static var world_text := 1.0
+
+
+## A world-space font size scaled for the current screen.
+static func wfs(px: int) -> int:
+	return int(roundf(px * world_text))
+
+
 static func get_theme() -> Theme:
 	if _theme:
 		return _theme

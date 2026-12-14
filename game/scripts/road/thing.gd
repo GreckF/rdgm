@@ -361,17 +361,17 @@ func _draw() -> void:
 			draw_circle(_p(-0.16, 1.5, 3.75), 5, Color(1, 0.15, 0.1) if red else Color(0.25, 0.05, 0.05))
 			draw_circle(_p(-0.16, 2.0, 3.75), 5, Color(0.2, 1, 0.3) if not red else Color(0.05, 0.2, 0.08))
 			var f2 := UITheme.font()
-			draw_string_outline(f2, _p(-0.16, 1.2, 4.3), str(ceili(light_t)), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color.BLACK)
-			draw_string(f2, _p(-0.16, 1.2, 4.3), str(ceili(light_t)), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 0.3, 0.2) if red else Color(0.4, 1, 0.5))
+			draw_string_outline(f2, _p(-0.16, 1.2, 4.3), str(ceili(light_t)), HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), 3, Color.BLACK)
+			draw_string(f2, _p(-0.16, 1.2, 4.3), str(ceili(light_t)), HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), Color(1, 0.3, 0.2) if red else Color(0.4, 1, 0.5))
 			# stop line across the lanes
 			draw_line(_p(-0.3, -3.5, 0), _p(-0.3, 3.5, 0), Color(0.9, 0.9, 0.85), 3.0)
 		"station":
 			_draw_station()
 			var f3 := UITheme.font()
 			var pn := _p(0, -2.1, 3.9)
-			var w := f3.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-			draw_string_outline(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color.BLACK)
-			draw_string(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UITheme.GOLD)
+			var w := f3.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12)).x
+			draw_string_outline(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), 4, Color.BLACK)
+			draw_string(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), UITheme.GOLD)
 		"wreck":
 			shadow(1.6, 1.0)
 			box(-1.4, 1.4, -0.8, 0.8, 0.2, 0.9, color)
@@ -469,9 +469,9 @@ func _draw_station() -> void:
 			box(-2.6, -1.4, -2.05, -2.0, 1.2, 2.2, Color(0.9, 0.8, 0.45))
 	var f3 := UITheme.font()
 	var pn := _p(0, -3.0, 4.8)
-	var w := f3.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-	draw_string_outline(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color.BLACK)
-	draw_string(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.GOLD)
+	var w := f3.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16)).x
+	draw_string_outline(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16), 5, Color.BLACK)
+	draw_string(f3, pn - Vector2(w / 2, 0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16), UITheme.GOLD)
 
 
 func _draw_npc() -> void:
@@ -587,13 +587,13 @@ func _draw_bubble() -> void:
 		return
 	var f := UITheme.font()
 	var txt := bubble if bubble.length() <= 18 else bubble.substr(0, 17) + "…"
-	var sz := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
+	var sz := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12))
 	var top := _p(0, 0, 2.6 if kind == "npc" else 2.2)
 	var r := Rect2(top - Vector2(sz.x / 2 + 6, sz.y + 10), Vector2(sz.x + 12, sz.y + 8))
 	draw_rect(r, Color(1, 1, 0.96, 0.92))
 	draw_rect(r, Color(0.2, 0.2, 0.2), false, 1.0)
 	draw_colored_polygon(PackedVector2Array([top + Vector2(-4, -3), top + Vector2(4, -3), top + Vector2(0, 3)]), Color(1, 1, 0.96, 0.92))
-	draw_string(f, r.position + Vector2(6, sz.y + 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.1, 0.1, 0.1))
+	draw_string(f, r.position + Vector2(6, sz.y + 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), Color(0.1, 0.1, 0.1))
 
 
 func _draw_overlays() -> void:
@@ -602,20 +602,20 @@ func _draw_overlays() -> void:
 		"light":
 			var red := light_state == "red"
 			var t := str(ceili(light_t))
-			draw_string_outline(f, _p(0, 0, 4.4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color.BLACK)
-			draw_string(f, _p(0, 0, 4.4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 0.3, 0.2) if red else Color(0.4, 1, 0.5))
+			draw_string_outline(f, _p(0, 0, 4.4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16), 4, Color.BLACK)
+			draw_string(f, _p(0, 0, 4.4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16), Color(1, 0.3, 0.2) if red else Color(0.4, 1, 0.5))
 			draw_line(_p(-0.3, 1.0, 0), _p(-0.3, 8.0, 0), Color(0.9, 0.9, 0.85, 0.8), 3.0)
 		"sign":
-			var w := f.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+			var w := f.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12)).x
 			var p := _p(0, 0, 3.4) - Vector2(w / 2, 0)
-			draw_string_outline(f, p, sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color.BLACK)
-			draw_string(f, p, sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.95, 0.95, 0.9))
+			draw_string_outline(f, p, sub, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), 4, Color.BLACK)
+			draw_string(f, p, sub, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), Color(0.95, 0.95, 0.9))
 	if kind == "station":
 		var f3 := UITheme.font()
-		var w := f3.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+		var w := f3.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16)).x
 		var pn := _p(0, -3.0, 6.5) - Vector2(w / 2, 0)
-		draw_string_outline(f3, pn, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color.BLACK)
-		draw_string(f3, pn, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.GOLD)
+		draw_string_outline(f3, pn, label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16), 5, Color.BLACK)
+		draw_string(f3, pn, label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(16), UITheme.GOLD)
 	_draw_label()
 	_draw_bubble()
 
@@ -623,8 +623,8 @@ func _draw_overlays() -> void:
 func _draw_label() -> void:
 	if label != "" and kind in ["box", "car", "wreck", "monster", "npc"]:
 		var f4 := UITheme.font()
-		var w4 := f4.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var w4 := f4.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12)).x
 		var pl := _p(0, 0, 1.0 if kind == "box" else 2.0) - Vector2(w4 / 2, 0)
 		var lc := Color(0.6, 0.85, 1.0) if kind == "npc" else (Color(1.0, 0.55, 0.45) if kind == "monster" else Color(0.95, 0.9, 0.75))
-		draw_string_outline(f4, pl, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color.BLACK)
-		draw_string(f4, pl, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, lc)
+		draw_string_outline(f4, pl, label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), 3, Color.BLACK)
+		draw_string(f4, pl, label, HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.wfs(12), lc)

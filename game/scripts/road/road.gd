@@ -7,7 +7,6 @@ extends Node2D
 
 signal arrived_at(thing: RoadThing)
 
-const ORIGIN := Vector2(440, 560)     # where the vehicle sits on screen
 const AHEAD := 26.0                    # spawn distance (visual metres)
 const BEHIND := -12.0
 const ROAD_FACTOR := 0.3
@@ -62,7 +61,7 @@ func _ready() -> void:
 	_rng.randomize()
 	Sfx.music("day")
 	Sfx.loop("wind_loop", true, 0.25)
-	position = ORIGIN
+	position = origin()
 	ground = Node2D.new()
 	ground.z_index = -10
 	add_child(ground)
@@ -93,23 +92,39 @@ func _ready() -> void:
 	veh_l = RM.LANES[lane]
 
 
+## Where the vehicle sits on screen for the current view: left of centre
+## and low in landscape (the road runs up-right), further left in portrait
+## so more of the road ahead fits the narrow view.
+func origin() -> Vector2:
+	var vis := get_viewport_rect().size
+	if vis.x >= vis.y:
+		return vis * Vector2(440.0 / 1280.0, 560.0 / 720.0)
+	return vis * Vector2(0.45, 0.6)   # lane changes swing the trike sideways: keep room both ways
+
+
 func _build_prompts() -> void:
 	hint_btn = Button.new()
 	hint_btn.visible = false
 	hint_btn.custom_minimum_size = Vector2(120, 34)
-	hint_btn.position = Vector2(GameUI.W / 2 - 60, GameUI.H - 190)
 	hint_btn.pressed.connect(_interact)
 	ui.root.add_child(hint_btn)
 	rest_btn = UITheme.button("扎营休息（结束今天）", _on_rest, 200)
 	rest_btn.custom_minimum_size.y = 34
-	rest_btn.position = Vector2(GameUI.W / 2 - 100, GameUI.H - 190)
 	rest_btn.visible = false
 	ui.root.add_child(rest_btn)
 	off_btn = UITheme.button("下车", get_off, 70)
 	off_btn.custom_minimum_size.y = 32
-	off_btn.position = Vector2(GameUI.W - 80, GameUI.H - 190)
 	off_btn.visible = false
 	ui.root.add_child(off_btn)
+	_place_prompts()
+	ui.layout_changed.connect(_place_prompts)
+
+
+func _place_prompts() -> void:
+	var y := GameUI.H - (190.0 if not GameUI.narrow else 200.0)
+	hint_btn.position = Vector2(GameUI.W / 2 - 60, y)
+	rest_btn.position = Vector2(GameUI.W / 2 - 100, y)
+	off_btn.position = Vector2(GameUI.W - 80, y)
 
 
 func _exit_tree() -> void:
@@ -141,7 +156,7 @@ func _process(dt: float) -> void:
 	var want := 1.0 if (ui.dialog.visible or ui.choice_panel.visible) else 0.0
 	_lift = move_toward(_lift, want, dt * 3.0)
 	_pan = _pan.move_toward(stager.pan(), dt * 120.0)
-	position = ORIGIN + Vector2(50, -150) * smoothstep(0.0, 1.0, _lift) + _pan
+	position = origin() + Vector2(50, -150) * smoothstep(0.0, 1.0, _lift) + _pan
 
 
 func _physics_process(dt: float) -> void:

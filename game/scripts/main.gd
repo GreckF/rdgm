@@ -62,8 +62,8 @@ func _title() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	title.add_child(bg)
 	var v := VBoxContainer.new()
-	v.position = Vector2(330, 170)
-	v.custom_minimum_size = Vector2(300, 0)
+	var bw := GameUI.fit_w(300.0, 32.0)
+	v.custom_minimum_size = Vector2(bw, 0)
 	title.add_child(v)
 	var t := UITheme.label("公路求生", UITheme.GOLD, 48)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -82,23 +82,34 @@ func _title() -> void:
 		GS.new_game()
 		if nick.text.strip_edges() != "":
 			GS.nick = nick.text.strip_edges().left(12)
-		_start(true), 300))
+		_start(true), bw))
 	if GS.has_save():
 		v.add_child(UITheme.button("继续（自动存档）", func():
 			if GS.load_game():
-				_start(false), 300))
+				_start(false), bw))
 	if GS.has_save("manual"):
 		v.add_child(UITheme.button("读取手动存档", func():
 			if GS.load_game("manual"):
-				_start(false), 300))
+				_start(false), bw))
 	v.add_child(UITheme.button("存档导入 / 导出", func():
 		await ui.save_manager(true, func():
 			title.queue_free()
 			title = null
-			_title()), 300))
+			_title()), bw))
 	var c := UITheme.label("改编自网文《公路求生：榜一说她要走到公路尽头》", UITheme.DIM)
-	c.position = Vector2(12, GameUI.H - 22)
+	c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.add_child(c)
+	var place := func():
+		v.reset_size()
+		v.position = Vector2((GameUI.W - v.size.x) / 2.0, maxf(16.0, GameUI.H * 0.31 - (60.0 if GameUI.narrow else 0.0)))
+		c.size = Vector2(GameUI.W - 24, 0)
+		c.reset_size()
+		c.size.x = GameUI.W - 24
+		c.position = Vector2(12, GameUI.H - c.size.y - 6)
+	place.call()
+	place.call_deferred()
+	ui.layout_changed.connect(place)
+	title.tree_exiting.connect(func(): ui.layout_changed.disconnect(place))
 
 
 func _start(fresh: bool) -> void:

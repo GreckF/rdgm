@@ -19,8 +19,10 @@ func _ready() -> void:
 	shade.size = size
 	add_child(shade)
 	var frame := PanelContainer.new()
-	frame.position = Vector2(30, 14)
-	frame.size = Vector2(GameUI.W - 60, GameUI.H - 28)
+	var mx := 30.0 if not GameUI.narrow else 4.0
+	var my := 14.0 if not GameUI.narrow else 4.0
+	frame.position = Vector2(mx, my)
+	frame.size = Vector2(GameUI.W - mx * 2, GameUI.H - my * 2)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.05, 0.05, 0.04, 0.96)
 	sb.border_color = Color(0.9, 0.5, 0.2)
@@ -87,6 +89,17 @@ func _then(cb: Callable) -> void:
 
 
 func _build() -> void:
+	_build_items()
+	# phones: nothing in here may be wider than the screen
+	for l in content.find_children("*", "Label", true, false):
+		(l as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for o in content.find_children("*", "OptionButton", true, false):
+		(o as OptionButton).fit_to_longest_item = false
+		(o as OptionButton).clip_text = true
+		(o as OptionButton).custom_minimum_size.x = minf(260.0, GameUI.W - 120.0)
+
+
+func _build_items() -> void:
 	var w := _world()
 	content.add_child(UITheme.label("第%d天 %s  今日%.1f/%dkm  总%.1fkm  状态:%s  剧情运行:%s" % [GS.day, GS.clock_text(), GS.km_today, int(GS.km_required()), GS.km_total, w.state if w else "-", str(Story.running)], UITheme.TEXT))
 
@@ -174,6 +187,10 @@ func _build() -> void:
 	_b(f, "平行公路", func(): _then(func(): GS.flags.erase("parallel_day"); _world().traffic.parallel_event({"force": true, "ahead": 12.0})))
 	_b(f, "收破烂车", func(): _then(func(): _world().traffic._spawn_junk(1)))
 	_b(f, "红绿灯路口", func(): _then(func(): _world().stage("traffic_light", {"ahead": 12.0})))
+
+	f = _sec("直接进站（跳过开车过去）")
+	for st in DB.stations:
+		_b(f, "进:" + str(DB.stations[st].get("name", st)), func(): _then(func(): _world().enter_station(st)))
 
 	f = _sec("战斗 / 副本")
 	for m in DB.monsters:

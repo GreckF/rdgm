@@ -13,8 +13,6 @@ extends Node2D
 signal finished(won: bool)
 
 const PICK_R := 28.0             # px, generous for touch
-const W := 960.0
-const H := 540.0
 
 static var _stack: Array = []    # nested battles (a box opened while exploring)
 
@@ -120,7 +118,9 @@ func run(w: RoadWorld, id: String, c: Dictionary) -> bool:
 	hud.setup(self)
 	var ui := w.ui
 	if _explore:
-		ui.banner("下车徒步  点地面走动 · 靠近箱子按[E]交互 · 点「上车」回车上")
+		ui.banner("下车徒步  点地面走动 · 靠近箱子点按钮交互 · 点「上车」回车上" if ui._touch_wanted() else "下车徒步  点地面走动 · 靠近箱子按[E]交互 · 点「上车」回车上")
+	elif ui._touch_wanted():
+		ui.banner("战斗！点怪攻击 · 点地面走位 · 右侧按钮暂停/踢/翻滚 · 底栏用药")
 	else:
 		ui.banner("战斗！点怪攻击 · 点地面走位 · [空格]暂停下令 · [K]踢 [Shift]翻滚 [1-4]用药")
 	if c.has("end_prompt"):
@@ -230,12 +230,18 @@ func _spawn_unit(i: int, n: int, stun: float, edge: bool) -> void:
 # ---------------------------------------------------------------------------
 
 ## Visible s range (absolute) for a lateral position, feet on screen.
-func _s_bounds(l: float, mx := 28.0, top := 120.0, bottom := 505.0) -> Vector2:
+func _s_bounds(l: float, mx := 28.0) -> Vector2:
+	# the fight area in world pixels: clear of the HUD (right-hand buttons,
+	# top panel, bottom hot bar); proportions of the current view
+	var vis := get_viewport_rect().size
+	var right := vis.x * (0.75 if vis.x >= vis.y else 0.8)
+	var top := vis.y * (120.0 / 720.0 if vis.x >= vis.y else 0.16)
+	var bottom := vis.y * (505.0 / 720.0 if vis.x >= vis.y else 0.72)
 	var o := world.global_position
 	var a := RM.ALONG
 	var c := RM.ACROSS
 	var lo := (mx - o.x - c.x * l) / a.x
-	var hi := (W - mx - o.x - c.x * l) / a.x
+	var hi := (right - mx - o.x - c.x * l) / a.x
 	hi = minf(hi, (top - o.y - c.y * l) / a.y)
 	lo = maxf(lo, (bottom - o.y - c.y * l) / a.y)
 	if lo > hi:
@@ -1244,6 +1250,7 @@ func _draw() -> void:
 
 
 func _label(f: Font, p: Vector2, text: String, c: Color, size: int) -> void:
+	size = UITheme.wfs(size)
 	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var q := p - Vector2(w / 2, 0)
 	draw_string_outline(f, q, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 3, Color(0, 0, 0, c.a))

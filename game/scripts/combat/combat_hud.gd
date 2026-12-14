@@ -4,9 +4,6 @@ extends Control
 ## item hot bar, target readout, pause banner; in explore mode the
 ## interact and "上车" buttons. Works with mouse and touch alike.
 
-const W := 960.0
-const H := 540.0
-
 var b: Battle
 var btn_pause: Button
 var btn_kick: Button
@@ -26,22 +23,21 @@ func setup(battle: Battle) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme = UITheme.get_theme()
 	var fighting := not b.is_explore() or not b.units.is_empty()
-	btn_pause = _btn("暂停", Vector2(W - 70, 150), Vector2(62, 40), func(): b.set_paused(not b.is_paused()))
-	btn_kick = _btn("踢", Vector2(W - 70, 196), Vector2(62, 40), func(): b.kick())
-	btn_roll = _btn("翻滚", Vector2(W - 70, 242), Vector2(62, 40), func(): b.roll())
+	btn_pause = _btn("暂停", Vector2.ZERO, Vector2(62, 40), func(): b.set_paused(not b.is_paused()))
+	btn_kick = _btn("踢", Vector2.ZERO, Vector2(62, 40), func(): b.kick())
+	btn_roll = _btn("翻滚", Vector2.ZERO, Vector2(62, 40), func(): b.roll())
 	btn_pause.visible = fighting
 	btn_kick.visible = fighting
 	btn_roll.visible = fighting
-	btn_board = _btn("上车", Vector2(W - 70, 104), Vector2(62, 40), func(): b.get_on())
+	btn_board = _btn("上车", Vector2.ZERO, Vector2(62, 40), func(): b.get_on())
 	btn_board.visible = b.is_explore()
-	btn_use = _btn("", Vector2(W / 2 - 80, H - 190), Vector2(160, 34), func(): b.explore_interact())
+	btn_use = _btn("", Vector2.ZERO, Vector2(160, 34), func(): b.explore_interact())
 	btn_use.visible = false
 	lbl_pause = UITheme.label("‖ 已暂停 —— 点地面移动、点怪物攻击，按技能排队；[空格]/继续 恢复", UITheme.SYS, 14)
 	lbl_pause.add_theme_constant_override("outline_size", 5)
 	lbl_pause.add_theme_color_override("font_outline_color", Color.BLACK)
 	lbl_pause.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl_pause.position = Vector2(0, 150)
-	lbl_pause.size = Vector2(W, 20)
+	lbl_pause.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lbl_pause.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lbl_pause.visible = false
 	add_child(lbl_pause)
@@ -49,17 +45,40 @@ func setup(battle: Battle) -> void:
 	lbl_target.add_theme_constant_override("outline_size", 4)
 	lbl_target.add_theme_color_override("font_outline_color", Color.BLACK)
 	lbl_target.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl_target.position = Vector2(0, H - 68)
-	lbl_target.size = Vector2(W, 18)
 	lbl_target.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(lbl_target)
 	bar = HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 4)
-	bar.position = Vector2(W / 2 - 130, H - 46)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bar)
 	refresh_items()
 	GS.item_changed.connect(_on_items)
+	_place()
+	(Story.ui as GameUI).layout_changed.connect(_place)
+
+
+## Right-hand column under the HUD's top-right buttons; the hot bar and
+## target line along the bottom. Re-run when the screen rotates.
+func _place() -> void:
+	var W := GameUI.W
+	var H := GameUI.H
+	var x := W - 70.0
+	var y0 := 104.0 if not GameUI.narrow else 130.0
+	btn_board.position = Vector2(x, y0)
+	btn_pause.position = Vector2(x, y0 + 46)
+	btn_kick.position = Vector2(x, y0 + 92)
+	btn_roll.position = Vector2(x, y0 + 138)
+	btn_use.position = Vector2(W / 2 - 80, H - (190.0 if not GameUI.narrow else 200.0))
+	lbl_pause.position = Vector2(8, 150.0 if not GameUI.narrow else H * 0.35)
+	lbl_pause.size = Vector2(W - 16, 20)
+	lbl_target.position = Vector2(0, H - 68)
+	lbl_target.size = Vector2(W, 18)
+	_place_bar()
+
+
+func _place_bar() -> void:
+	bar.reset_size()
+	bar.position = Vector2((GameUI.W - bar.size.x) / 2.0, GameUI.H - 46)
 
 
 func _exit_tree() -> void:
@@ -96,7 +115,7 @@ func refresh_items() -> void:
 		var bt := Button.new()
 		bt.focus_mode = Control.FOCUS_NONE
 		bt.custom_minimum_size = Vector2(62, 38)
-		bt.add_theme_font_size_override("font_size", 11)
+		bt.add_theme_font_size_override("font_size", 12)
 		var nm := String(it["name"])
 		if nm.length() > 4:
 			nm = nm.substr(0, 4)
@@ -106,7 +125,7 @@ func refresh_items() -> void:
 		bt.pressed.connect(func(): b.use_slot(idx))
 		bar.add_child(bt)
 		_slots.append(bt)
-	bar.position.x = W / 2 - (items.size() * 66) / 2.0
+	_place_bar.call_deferred()
 
 
 ## Called by the battle every frame it simulates (and while paused).

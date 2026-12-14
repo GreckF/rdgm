@@ -6,12 +6,29 @@ extends CanvasLayer
 signal advance
 signal chosen(idx: int)
 signal panel_closed
+## Emitted after the screen size or orientation changed and W/H were updated.
+signal layout_changed
 
-const W := 960.0
-const H := 540.0
-## The world renders at 1280x720 (a wider view of the road); the UI is laid
-## out at 960x540 and scaled up so text stays readable on phones.
-const UI_SCALE := 720.0 / 540.0
+## UI layout size in UI pixels. Not fixed: it follows the screen so the
+## 12 px pixel font always lands at a readable size in CSS pixels
+## (>= MIN_CSS_TOUCH on phones). Landscape desktop: 960x540 as designed;
+## a portrait phone gets e.g. 340x735.
+static var W := 960.0
+static var H := 540.0
+static var portrait := false
+## True when the layout is too narrow for side-by-side panels (portrait phones).
+static var narrow := false
+## CSS px per UI px floor: mouse screens / touch screens.
+const MIN_CSS_MOUSE := 1.0
+const MIN_CSS_TOUCH := 1.15
+## The world (iso view) renders at this base size, widened to the screen.
+const WORLD_LANDSCAPE := Vector2i(1280, 720)
+const WORLD_PORTRAIT := Vector2i(720, 1280)
+
+
+## A width that fits the current layout: `px`, or less on narrow screens.
+static func fit_w(px: float, margin := 16.0) -> float:
+	return minf(px, W - margin)
 
 var root: Control
 var hud: Control
@@ -46,6 +63,8 @@ var lbl_power: Label
 var btn_panel: Button
 var btn_chat: Button
 var chat_ticker: RichTextLabel
+var _hud_top: PanelContainer
+var _hud_tr: HBoxContainer
 
 static var autoplay := false   # tests: answer everything instantly
 
@@ -58,14 +77,13 @@ var _auto := false
 
 func _ready() -> void:
 	layer = 100
-	scale = Vector2.ONE * UI_SCALE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	root = Control.new()
 	root.theme = UITheme.get_theme()
 	root.position = Vector2.ZERO
-	root.size = Vector2(W, H)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
+	_measure()
 	_build_hud()
 	_build_touch()
 	_build_dialog()
@@ -79,6 +97,144 @@ func _ready() -> void:
 	GS.item_changed.connect(func(_a, _b, _c): _refresh_hud())
 	Chat.message.connect(_on_chat)
 	Chat.unread_changed.connect(_on_unread)
+	get_viewport().size_changed.connect(_on_resized)
+	_layout()
+	_layout.call_deferred()   # again once the containers have sized themselves
+
+
+# ---------------------------------------------------------------------------
+# screen size / orientation
+# ---------------------------------------------------------------------------
+
+var _resize_pending := false
+
+func _on_resized() -> void:
+	# coalesce the burst of size_changed a rotation (and our own
+	# content_scale_size change) produces
+	if _resize_pending:
+		return
+	_resize_pending = true
+	await get_tree().process_frame
+	_resize_pending = false
+	_measure()
+	_layout()
+	layout_changed.emit()
+
+
+## Screen size in CSS pixels (what the player's eye sees).
+func _css_size() -> Vector2:
+	if OS.has_feature("web"):
+		var w = JavaScriptBridge.eval("window.innerWidth", true)
+		var h = JavaScriptBridge.eval("window.innerHeight", true)
+		if w != null and h != null and float(w) > 0.0 and float(h) > 0.0:
+			return Vector2(float(w), float(h))
+	var ws := Vector2(DisplayServer.window_get_size())
+	return ws / maxf(DisplayServer.screen_get_scale(), 1.0)
+
+
+## Picks the world base size for the orientation and the UI size/scale.
+func _measure() -> void:
+	var css := _css_size()
+	if css.x < 160.0 or css.y < 160.0:   # headless / minimised: keep the design size
+		css = Vector2(1280, 720)
+	portrait = css.y > css.x * 1.05
+	var win := get_window()
+	var base := WORLD_PORTRAIT if portrait else WORLD_LANDSCAPE
+	if win.content_scale_size != base:
+		win.content_scale_size = base
+	# what stretch "viewport" + aspect "expand" will show: the base size
+	# grown along one axis to the window's shape. Computed, not read back,
+	# because the visible rect lags a frame behind a content_scale_size change.
+	var aspect := css.x / css.y
+	var vis := Vector2(base)
+	if aspect > vis.x / vis.y:
+		vis.x = vis.y * aspect
+	else:
+		vis.y = vis.x / aspect
+	var min_css := MIN_CSS_TOUCH if _touch_wanted() else MIN_CSS_MOUSE
+	var f := maxf(minf(css.x, css.y) / 540.0, min_css)
+	W = floorf(css.x / f)
+	H = floorf(W * vis.y / vis.x)
+	narrow = W < 640.0
+	scale = Vector2.ONE * (vis.x / W)
+	root.size = Vector2(W, H)
+	# world-space text (names over cars, damage numbers): at least as big
+	# on screen as 12 px UI text
+	UITheme.world_text = clampf(min_css * vis.x / css.x, 1.0, 2.6)
+
+
+## Places every always-present widget for the current W/H.
+func _layout() -> void:
+	if not hud:
+		return
+	var btn_w := 64.0 if not narrow else 54.0
+	btn_chat.custom_minimum_size.x = btn_w
+	btn_panel.custom_minimum_size.x = btn_w
+	_hud_tr.reset_size()
+	_hud_tr.position = Vector2(W - _hud_tr.size.x - 6, 6)
+	var top_w := 250.0 if not narrow else _hud_tr.position.x - 8.0
+	_hud_top.position = Vector2(4, 4)
+	_hud_top.custom_minimum_size = Vector2(top_w, 0)
+	bar_km.custom_minimum_size.x = 110.0 if not narrow else 40.0
+	bar_batt.custom_minimum_size.x = bar_km.custom_minimum_size.x
+	_hud_top.reset_size()
+	var orb_y := H - 82.0 if not narrow else H - 152.0
+	hp_orb.position = Vector2(6, orb_y)
+	fat_orb.position = Vector2(80, orb_y)
+	lbl_power.position = Vector2(12, orb_y - 18)
+	if narrow:
+		chat_ticker.position = Vector2(4, _hud_top.position.y + _hud_top.size.y + 4)
+		chat_ticker.custom_minimum_size = Vector2(W - 8, 0)
+	else:
+		chat_ticker.position = Vector2(W - 300, 42)
+		chat_ticker.custom_minimum_size = Vector2(294, 0)
+	chat_ticker.size.x = chat_ticker.custom_minimum_size.x
+	# touch pads: steering bottom-left (right of the orbs when there is room)
+	var sx := 170.0 if not narrow else 8.0
+	_touch_place("steer_left", Vector2(sx, H - 64))
+	_touch_place("steer_right", Vector2(sx + 60, H - 64))
+	_touch_place("brake", Vector2(W - 128, H - 64))
+	_touch_place("throttle", Vector2(W - 64, H - 64))
+	_touch_place("attack", Vector2(W - 64, H - 128))
+	_touch_place("kick", Vector2(W - 128, H - 128))
+	_place_dialog()
+	var sys_w := fit_w(600.0)
+	sysbox.custom_minimum_size = Vector2(sys_w, 0)
+	sysbox.size = Vector2(sys_w, 0)
+	sysbox.position = Vector2((W - sys_w) / 2.0, 120.0 if not narrow else H * 0.2)
+	var tw := fit_w(400.0)
+	toast_box.custom_minimum_size = Vector2(tw, 0)
+	toast_box.size.x = tw
+	toast_box.position = Vector2((W - tw) / 2.0, 64.0 if not narrow else H * 0.27)
+	banner_lbl.custom_minimum_size = Vector2(W - (160.0 if not narrow else 96.0), 0)   # narrow: clear of the combat buttons on the right
+	banner_lbl.size.x = banner_lbl.custom_minimum_size.x
+	banner_lbl.position = Vector2((W - banner_lbl.size.x) / 2.0 if not narrow else 8.0, 196.0 if not narrow else H * 0.3)
+	if choice_panel.visible:
+		_place_choice()
+
+
+## Shrink-wrap the dialog and system boxes around their current text.
+func _fit_boxes() -> void:
+	_place_dialog()
+	var sys_w := fit_w(600.0)
+	sysbox.size = Vector2(sys_w, 0)
+	sysbox.reset_size()
+
+
+func _place_dialog() -> void:
+	var dw := 660.0 if not narrow else W - 8.0
+	if not narrow and W < 680.0:
+		dw = W - 8.0
+	dialog.custom_minimum_size = Vector2(dw, 126.0 if not narrow else 110.0)
+	dialog.size = Vector2(dw, 0)
+	dialog.reset_size()
+	dialog.position = Vector2((W - dw) / 2.0, H - dialog.size.y - 6.0)
+
+
+func _touch_place(action: String, pos: Vector2) -> void:
+	for b in touch.get_children():
+		if b.get_meta("action", "") == action:
+			(b as Control).position = pos
 
 
 # ---------------------------------------------------------------------------
@@ -93,8 +249,7 @@ func _build_hud() -> void:
 
 	# top-left: day, clock, km progress
 	var top := PanelContainer.new()
-	top.position = Vector2(4, 4)
-	top.custom_minimum_size = Vector2(250, 0)
+	_hud_top = top
 	hud.add_child(top)
 	var v := VBoxContainer.new()
 	top.add_child(v)
@@ -138,27 +293,26 @@ func _build_hud() -> void:
 	lbl_batt = UITheme.label("100%", UITheme.TEXT)
 	row3.add_child(lbl_batt)
 	lbl_total = UITheme.label("总里程 0km", UITheme.DIM)
+	lbl_total.clip_text = true
+	lbl_total.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	v.add_child(lbl_total)
 
 	# bottom-left: health + fatigue orbs (Diablo nod)
 	hp_orb = Orb.new()
 	hp_orb.color = Color(0.75, 0.08, 0.06)
 	hp_orb.caption = "健康"
-	hp_orb.position = Vector2(6, H - 82)
 	hud.add_child(hp_orb)
 	fat_orb = Orb.new()
 	fat_orb.color = Color(0.2, 0.3, 0.8)
 	fat_orb.caption = "疲劳"
 	fat_orb.invert = true
-	fat_orb.position = Vector2(80, H - 82)
 	hud.add_child(fat_orb)
 	lbl_power = UITheme.label("战斗力 18", UITheme.GOLD)
-	lbl_power.position = Vector2(12, H - 100)
 	hud.add_child(lbl_power)
 
 	# top-right: 光屏 / 聊天 buttons
 	var tr := HBoxContainer.new()
-	tr.position = Vector2(W - 150, 6)
+	_hud_tr = tr
 	hud.add_child(tr)
 	btn_chat = UITheme.button("公屏", func(): open_panel("chat"), 64)
 	btn_chat.custom_minimum_size.y = 30
@@ -172,8 +326,6 @@ func _build_hud() -> void:
 	chat_ticker.bbcode_enabled = true
 	chat_ticker.scroll_active = false
 	chat_ticker.fit_content = true
-	chat_ticker.position = Vector2(W - 300, 42)
-	chat_ticker.custom_minimum_size = Vector2(294, 0)
 	chat_ticker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chat_ticker.add_theme_color_override("default_color", Color(0.85, 0.82, 0.72, 0.85))
 	chat_ticker.add_theme_constant_override("outline_size", 3)
@@ -200,7 +352,7 @@ func _on_chat(ch: String, msg: Dictionary) -> void:
 		_ticker_lines.append("[color=%s]%s[/color]：%s" % [col, _esc(msg.get("from", "")), body])
 	else:
 		return
-	while _ticker_lines.size() > 5:
+	while _ticker_lines.size() > (5 if not narrow else 3):
 		_ticker_lines.pop_front()
 	chat_ticker.text = "\n".join(_ticker_lines)
 
@@ -277,12 +429,12 @@ func _build_touch() -> void:
 	touch.set_anchors_preset(Control.PRESET_FULL_RECT)
 	touch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(touch)
-	_touch_btn("◀", "steer_left", Vector2(170, H - 64))
-	_touch_btn("▶", "steer_right", Vector2(230, H - 64))
-	_touch_btn("刹", "brake", Vector2(W - 134, H - 64))
-	_touch_btn("油", "throttle", Vector2(W - 70, H - 64))
-	_touch_btn("攻", "attack", Vector2(W - 70, H - 128))
-	_touch_btn("踢", "kick", Vector2(W - 134, H - 128))
+	_touch_btn("◀", "steer_left", Vector2.ZERO)
+	_touch_btn("▶", "steer_right", Vector2.ZERO)
+	_touch_btn("刹", "brake", Vector2.ZERO)
+	_touch_btn("油", "throttle", Vector2.ZERO)
+	_touch_btn("攻", "attack", Vector2.ZERO)
+	_touch_btn("踢", "kick", Vector2.ZERO)
 	touch.visible = _touch_wanted()
 
 
@@ -290,6 +442,7 @@ func _touch_btn(t: String, action: String, pos: Vector2) -> void:
 	var b := Button.new()
 	b.text = t
 	b.position = pos
+	b.set_meta("action", action)
 	b.custom_minimum_size = Vector2(56, 56)
 	b.add_theme_font_size_override("font_size", 16)
 	b.modulate = Color(1, 1, 1, 0.75)
@@ -304,9 +457,6 @@ func _touch_btn(t: String, action: String, pos: Vector2) -> void:
 
 func _build_dialog() -> void:
 	dialog = PanelContainer.new()
-	dialog.position = Vector2(150, H - 132)
-	dialog.custom_minimum_size = Vector2(660, 126)
-	dialog.size = dialog.custom_minimum_size
 	dialog.visible = false
 	dialog.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(dialog)
@@ -327,6 +477,10 @@ func _build_dialog() -> void:
 	dlg_text.bbcode_enabled = true
 	dlg_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dlg_text.scroll_active = false
+	# grow the box for long lines on narrow screens; lay out the whole line
+	# up front so the typewriter does not make it jump
+	dlg_text.fit_content = true
+	dlg_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	dlg_text.mouse_filter = Control.MOUSE_FILTER_PASS
 	dlg_text.add_theme_font_size_override("normal_font_size", 12)
 	v.add_child(dlg_text)
@@ -346,8 +500,6 @@ func _build_sysbox() -> void:
 	sb.shadow_color = Color(1, 0.8, 0.3, 0.25)
 	sb.shadow_size = 6
 	sysbox.add_theme_stylebox_override("panel", sb)
-	sysbox.position = Vector2(180, 120)
-	sysbox.custom_minimum_size = Vector2(600, 0)
 	sysbox.visible = false
 	sysbox.mouse_filter = Control.MOUSE_FILTER_STOP
 	sysbox.gui_input.connect(_on_dialog_input)
@@ -450,7 +602,8 @@ func say(kind: String, speaker: String, text: String, who: String = "") -> void:
 		lbl = dlg_text
 		var tex: Texture2D = portrait_for(who if kind == "npc" else ("me" if kind in ["me", "think"] else ""))
 		dlg_portrait.texture = tex
-		dlg_portrait.custom_minimum_size = Vector2(96, 96) if tex else Vector2.ZERO
+		var ps := 96.0 if not narrow else 64.0
+		dlg_portrait.custom_minimum_size = Vector2(ps, ps) if tex else Vector2.ZERO
 		match kind:
 			"narr":
 				dlg_name.text = ""
@@ -467,6 +620,8 @@ func say(kind: String, speaker: String, text: String, who: String = "") -> void:
 				dlg_name.text = speaker
 				dlg_name.add_theme_color_override("font_color", UITheme.GOLD)
 				lbl.text = _esc(text)
+	_fit_boxes()
+	_fit_boxes.call_deferred()
 	# typewriter
 	lbl.visible_characters = 0
 	dlg_more.visible = false
@@ -474,10 +629,14 @@ func say(kind: String, speaker: String, text: String, who: String = "") -> void:
 	_skip = false
 	var total := lbl.get_total_character_count()
 	var shown := 0.0
+	var frames := 0
 	while shown < total and not _skip:
 		shown += _tw_speed * get_process_delta_time()
 		lbl.visible_characters = int(shown)
 		await get_tree().process_frame
+		frames += 1
+		if frames <= 2:   # the rich text has wrapped at its real width by now
+			_fit_boxes()
 	lbl.visible_characters = -1
 	_typing = false
 	dlg_more.visible = true
@@ -513,7 +672,7 @@ func _build_choice() -> void:
 	choice_panel.add_child(v)
 	choice_prompt = UITheme.label("", UITheme.GOLD)
 	choice_prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	choice_prompt.custom_minimum_size.x = 360
+	choice_prompt.custom_minimum_size.x = fit_w(360.0, 40.0)
 	v.add_child(choice_prompt)
 	choice_box = VBoxContainer.new()
 	v.add_child(choice_box)
@@ -532,19 +691,27 @@ func choose(labels: Array, prompt: String = "") -> int:
 	var i := 0
 	for l in labels:
 		var idx := i
-		var b := UITheme.button("%d. %s" % [i + 1, l], func(): chosen.emit(idx), 360)
+		var b := UITheme.button("%d. %s" % [i + 1, l], func(): chosen.emit(idx), fit_w(360.0, 40.0))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.custom_minimum_size.y = 30
 		choice_box.add_child(b)
 		i += 1
+	choice_prompt.custom_minimum_size.x = fit_w(360.0, 40.0)
 	choice_panel.visible = true
 	choice_panel.reset_size()
 	await get_tree().process_frame
-	choice_panel.position = Vector2((W - choice_panel.size.x) / 2.0, maxf(40.0, H - 140 - choice_panel.size.y))
+	_place_choice()
 	var r: int = await chosen
 	choice_panel.visible = false
 	_busy_dialog -= 1
 	return r
+
+
+func _place_choice() -> void:
+	choice_panel.reset_size()
+	var bottom := 140.0 if not narrow else 200.0
+	choice_panel.position = Vector2((W - choice_panel.size.x) / 2.0, maxf(40.0, H - bottom - choice_panel.size.y))
 
 
 func _input(e: InputEvent) -> void:
@@ -578,7 +745,7 @@ func ask(text: String, yes := "是", no := "否") -> bool:
 	p.add_child(v)
 	var l := UITheme.label(text, UITheme.SYS)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 380
+	l.custom_minimum_size.x = fit_w(380.0, 40.0)
 	v.add_child(l)
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -613,7 +780,7 @@ func input_text(prompt: String, default := "") -> String:
 	p.add_child(v)
 	var l := UITheme.label(prompt, UITheme.SYS)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 380
+	l.custom_minimum_size.x = fit_w(380.0, 40.0)
 	v.add_child(l)
 	var e := LineEdit.new()
 	e.text = default
@@ -669,7 +836,8 @@ func popup(title: String, content: Control, close_text := "关闭") -> void:
 ## successful import into the auto slot.
 func save_manager(allow_import := false, on_imported := Callable()) -> void:
 	var v := VBoxContainer.new()
-	v.custom_minimum_size.x = 540
+	var sw := fit_w(540.0, 40.0)
+	v.custom_minimum_size.x = sw
 	v.add_theme_constant_override("separation", 6)
 	var hint := UITheme.label("存档只保存在当前浏览器里。换手机/电脑、换浏览器或清理浏览器数据前，先导出存档码或存档文件。", UITheme.DIM)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -685,7 +853,7 @@ func save_manager(allow_import := false, on_imported := Callable()) -> void:
 	var out := TextEdit.new()
 	out.editable = false
 	out.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	out.custom_minimum_size = Vector2(540, 56)
+	out.custom_minimum_size = Vector2(sw, 56)
 	out.placeholder_text = "（没有可导出的存档）"
 	v.add_child(out)
 	var cur := {"d": {}}
@@ -727,7 +895,7 @@ func save_manager(allow_import := false, on_imported := Callable()) -> void:
 		v.add_child(UITheme.label("导入", UITheme.GOLD, 14))
 		var inp := TextEdit.new()
 		inp.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-		inp.custom_minimum_size = Vector2(540, 56)
+		inp.custom_minimum_size = Vector2(sw, 56)
 		inp.placeholder_text = "把存档码粘贴到这里（以 %s 开头），或选择存档文件" % SaveIO.PREFIX
 		v.add_child(inp)
 		var in_row := HBoxContainer.new()
@@ -777,8 +945,6 @@ func save_manager(allow_import := false, on_imported := Callable()) -> void:
 
 func _build_toasts() -> void:
 	toast_box = VBoxContainer.new()
-	toast_box.position = Vector2(W / 2 - 200, 64)
-	toast_box.custom_minimum_size = Vector2(400, 0)
 	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(toast_box)
 
@@ -790,6 +956,7 @@ func toast(text: String) -> void:
 		print("  [toast] " + text)
 	var l := UITheme.label(text, UITheme.SYS)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_constant_override("outline_size", 4)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	toast_box.add_child(l)
@@ -805,8 +972,6 @@ func _build_banner() -> void:
 	banner_lbl = UITheme.label("", UITheme.SYS, 16)
 	banner_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	banner_lbl.position = Vector2(80, 196)
-	banner_lbl.custom_minimum_size = Vector2(W - 160, 0)
 	banner_lbl.add_theme_constant_override("outline_size", 6)
 	banner_lbl.add_theme_color_override("font_outline_color", Color(0.15, 0.05, 0))
 	banner_lbl.modulate.a = 0
@@ -827,7 +992,7 @@ func banner(text: String) -> void:
 ## A small "saved" mark in the corner that fades out.
 func saved_hint() -> void:
 	var l := UITheme.label("◆ 已自动存档", UITheme.DIM)
-	l.position = Vector2(W - 110, H - 22)
+	l.position = Vector2(W - 110, H - 22) if not narrow else Vector2(W - 110, H - 214)
 	root.add_child(l)
 	var tw := l.create_tween()
 	tw.tween_interval(1.2)

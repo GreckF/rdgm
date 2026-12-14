@@ -15,6 +15,9 @@ var body: VBoxContainer
 var info: Label
 var keeper_lbl: Label
 var back: Control
+var frame: PanelContainer
+var split: BoxContainer
+var keeper_tex: TextureRect
 var _visit_scene_done := false
 
 
@@ -50,14 +53,12 @@ func _build() -> void:
 	shade.color = Color(0, 0, 0, 0.85)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
-	var frame := PanelContainer.new()
-	frame.position = Vector2(40, 24)
-	frame.custom_minimum_size = Vector2(880, 380)
+	frame = PanelContainer.new()
 	add_child(frame)
-	var h := HBoxContainer.new()
+	var h := BoxContainer.new()
+	split = h
 	frame.add_child(h)
 	back = Control.new()
-	back.custom_minimum_size = Vector2(420, 350)
 	back.draw.connect(_draw_back)
 	back.clip_contents = true
 	h.add_child(back)
@@ -76,19 +77,19 @@ func _build() -> void:
 		var tr := TextureRect.new()
 		tr.texture = tex
 		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.position = Vector2(110, 60)
-		tr.custom_minimum_size = Vector2(200, 260)
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		keeper_tex = tr
 		back.add_child(tr)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	h.add_child(right)
 	right.add_child(UITheme.label(def.get("name", sid), UITheme.GOLD, 16))
 	keeper_lbl = UITheme.label("", UITheme.DIM)
 	right.add_child(keeper_lbl)
 	info = UITheme.label("", UITheme.TEXT)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.custom_minimum_size.x = 400
 	right.add_child(info)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -97,7 +98,35 @@ func _build() -> void:
 	body = VBoxContainer.new()
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(body)
+	_place()
+	Story.ui.layout_changed.connect(_place)
 	_refresh_info()
+
+
+## Landscape: painted shop on the left, menu on the right (880x380).
+## Portrait phone: the picture as a strip on top, the menu under it; the
+## bottom stays free for the dialog box.
+func _place() -> void:
+	var W := GameUI.W
+	var H := GameUI.H
+	split.vertical = GameUI.narrow
+	var sz: Vector2
+	if GameUI.narrow:
+		sz = Vector2(W - 8, H - 150)
+		back.custom_minimum_size = Vector2(0, clampf(H * 0.24, 140.0, 220.0))
+	else:
+		sz = Vector2(minf(880.0, W - 16), clampf(H - 160.0, 220.0, 380.0))
+		back.custom_minimum_size = Vector2(minf(420.0, sz.x * 0.45), 0)
+	frame.custom_minimum_size = sz
+	frame.size = sz
+	frame.position = Vector2((W - sz.x) / 2.0, 4.0 if GameUI.narrow else 24.0)
+	if keeper_tex:
+		var bh := back.custom_minimum_size.y if GameUI.narrow else sz.y - 30.0
+		var bw := (sz.x - 30.0) if GameUI.narrow else back.custom_minimum_size.x
+		var th := bh * 0.8
+		keeper_tex.size = Vector2(th * 200.0 / 260.0, th)
+		keeper_tex.position = Vector2((bw - keeper_tex.size.x) / 2.0, bh - th)
+	back.queue_redraw()
 
 
 func _refresh_info() -> void:
@@ -199,11 +228,11 @@ func _menu() -> void:
 	if GameUI.autoplay:
 		_closed.emit.call_deferred()
 	if def.has("shop"):
-		body.add_child(UITheme.button("购买商品", _shop, 380))
+		body.add_child(UITheme.button("购买商品", _shop, 0))
 	if def.get("scrap", false) and GS.job == "junk":
-		body.add_child(UITheme.button("出售废品（废品回收工）", _scrap, 380))
+		body.add_child(UITheme.button("出售废品（废品回收工）", _scrap, 0))
 	if def.has("buy_kinds"):
-		body.add_child(UITheme.button("出售物资", _sell, 380))
+		body.add_child(UITheme.button("出售物资", _sell, 0))
 	for sv in def.get("services", []):
 		if sv.has("if") and not Story._cond(sv["if"]):
 			continue
@@ -222,7 +251,7 @@ func _menu() -> void:
 		body.add_child(UITheme.button("聊天", func():
 			await Story.play_and_wait(talk)
 			_menu(), 380))
-	body.add_child(UITheme.button("离开", func(): _closed.emit(), 380))
+	body.add_child(UITheme.button("离开", func(): _closed.emit(), 0))
 
 
 func _shop() -> void:
@@ -241,7 +270,8 @@ func _shop() -> void:
 		var n := int(e.get("n", 1))
 		var row := HBoxContainer.new()
 		var name_l := UITheme.label("%s%s" % [DB.item_name(id), ("×%d" % n) if n > 1 else ""], UITheme.TEXT)
-		name_l.custom_minimum_size.x = 210
+		name_l.custom_minimum_size.x = 210 if not GameUI.narrow else 0
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		name_l.tooltip_text = DB.item(id).get("desc", "")
 		name_l.mouse_filter = Control.MOUSE_FILTER_PASS
 		row.add_child(name_l)
@@ -257,7 +287,7 @@ func _shop() -> void:
 			_refresh_info(), 50)
 		row.add_child(b)
 		body.add_child(row)
-	body.add_child(UITheme.button("返回", _menu, 380))
+	body.add_child(UITheme.button("返回", _menu, 0))
 
 
 func _sell() -> void:
@@ -271,7 +301,8 @@ func _sell() -> void:
 		var price := DB.item_value(id) * rate * 0.1
 		var row := HBoxContainer.new()
 		var nl := UITheme.label("%s ×%d" % [DB.item_name(id), GS.count(id)], UITheme.TEXT)
-		nl.custom_minimum_size.x = 210
+		nl.custom_minimum_size.x = 210 if not GameUI.narrow else 0
+		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(nl)
 		row.add_child(UITheme.label("%s币/个" % DB._num(price), UITheme.GOLD))
 		row.add_child(UITheme.button("卖1", func():
@@ -280,7 +311,7 @@ func _sell() -> void:
 				GS.changed.emit("coins")
 				_sell(), 50))
 		body.add_child(row)
-	body.add_child(UITheme.button("返回", _menu, 380))
+	body.add_child(UITheme.button("返回", _menu, 0))
 
 
 ## 废品回收工: scrap vehicles / junk collected on the road (items tagged "scrap").
@@ -295,7 +326,8 @@ func _scrap() -> void:
 		var price := float(it.get("scrap_price", DB.item_value(id) * 0.2))
 		var row := HBoxContainer.new()
 		var nl := UITheme.label("%s ×%d" % [DB.item_name(id), GS.count(id)], UITheme.TEXT)
-		nl.custom_minimum_size.x = 210
+		nl.custom_minimum_size.x = 210 if not GameUI.narrow else 0
+		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(nl)
 		row.add_child(UITheme.button("扫描出售", func():
 			var ok: bool = await Story.ui.ask("【废品回收工你好，%s鉴定价格为%s求生币，请问是否确定出售？】" % [it.get("scrap_note", DB.item_name(id) + "，"), DB._num(price)], "出售", "算了")
@@ -307,4 +339,4 @@ func _scrap() -> void:
 		body.add_child(row)
 	if not any:
 		body.add_child(UITheme.label("没有可以出售的废品。", UITheme.DIM))
-	body.add_child(UITheme.button("返回", _menu, 380))
+	body.add_child(UITheme.button("返回", _menu, 0))

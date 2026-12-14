@@ -8,10 +8,12 @@ const TABS := [["stats", "面板"], ["bag", "背包"], ["vehicle", "载具"], ["
 		["chat", "公屏"], ["trade", "交易"], ["quests", "任务"], ["friends", "好友"], ["help", "说明"]]
 
 var tab := "stats"
-var tabbar: HBoxContainer
+var tabbar: HFlowContainer
 var content: VBoxContainer
 var scroll: ScrollContainer
-var footer: HBoxContainer
+var footer: HFlowContainer
+var frame: PanelContainer
+var _was_narrow := false
 var chat_ch := "hall"
 var pm_with := ""
 var _input: LineEdit
@@ -26,10 +28,7 @@ func _ready() -> void:
 	shade.color = Color(0, 0, 0, 0.55)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
-	var frame := PanelContainer.new()
-	frame.position = Vector2(60, 18)
-	frame.custom_minimum_size = Vector2(840, 504)
-	frame.size = frame.custom_minimum_size
+	frame = PanelContainer.new()
 	# the system screen is translucent blue glass inside the iron frame
 	var glass := StyleBoxFlat.new()
 	glass.bg_color = Color(0.04, 0.09, 0.14, 0.94)
@@ -44,16 +43,19 @@ func _ready() -> void:
 	frame.add_child(v)
 	var top := HBoxContainer.new()
 	v.add_child(top)
-	tabbar = HBoxContainer.new()
+	tabbar = HFlowContainer.new()
 	tabbar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(tabbar)
 	for t in TABS:
 		var b := UITheme.button(t[1], _set_tab.bind(t[0]), 0)
-		b.custom_minimum_size = Vector2(66, 28)
+		b.custom_minimum_size = Vector2(66 if not GameUI.narrow else 56, 30)
 		b.toggle_mode = true
 		b.set_meta("tab", t[0])
 		tabbar.add_child(b)
-	top.add_child(UITheme.button("×", close, 32))
+	var xb := UITheme.button("×", close, 32)
+	xb.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	xb.custom_minimum_size.y = 30
+	top.add_child(xb)
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -61,13 +63,48 @@ func _ready() -> void:
 	content = VBoxContainer.new()
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(content)
-	footer = HBoxContainer.new()
+	footer = HFlowContainer.new()
 	v.add_child(footer)
+	_place()
+	_was_narrow = GameUI.narrow
+	(Story.ui as GameUI).layout_changed.connect(func():
+		_place()
+		if visible and _was_narrow != GameUI.narrow:
+			_render()
+			_place.call_deferred()   # once the old, wider content is gone
+		_was_narrow = GameUI.narrow)
 	Chat.message.connect(func(_c, _m): if visible and tab in ["chat"]: _render())
 	Chat.listings_changed.connect(func(): if visible and tab == "trade": _render())
 	Chat.offers_changed.connect(func(): if visible and tab == "trade": _render())
 	GS.item_changed.connect(func(_a, _b, _c): if visible and tab in ["bag", "craft", "vehicle", "stats", "trade"]: _render.call_deferred())
 	Chat.unread_changed.connect(_badges)
+
+
+var _sz := Vector2(840, 504)
+
+
+## The glass fills a phone screen; on a big screen it keeps its 840x504.
+func _place() -> void:
+	var m := 4.0 if GameUI.narrow else 8.0
+	var sz := Vector2(minf(840.0, GameUI.W - m * 2), minf(504.0, GameUI.H - m * 2))
+	if GameUI.narrow:
+		sz.y = GameUI.H - m * 2   # a phone: the whole screen
+	_sz = sz
+	frame.custom_minimum_size = sz
+	frame.size = sz
+	frame.position = ((Vector2(GameUI.W, GameUI.H) - sz) / 2.0).floor()
+
+
+## Min width for a wrapping label that also expands: `px` (capped to the
+## glass minus `reserve` for its row-mates) on big screens; on a phone 0,
+## so the row decides and nothing pushes past the glass.
+func _mw(px: float, reserve: float) -> float:
+	return 0.0 if GameUI.narrow else minf(px, _cw() - reserve)
+
+
+## Usable text width inside the glass (frame margins and scrollbar off).
+func _cw() -> float:
+	return _sz.x - 34.0   # the intended size: frame.size can still be stretched by old content
 
 
 func open(t: String) -> void:
@@ -135,22 +172,24 @@ func _card(border: Color, parent: Control = null, bg := Color(0.06, 0.12, 0.18, 
 func _wl(text: String, c: Color, w: float, parent: Control) -> Label:
 	var l := UITheme.label(text, c)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = w
+	l.custom_minimum_size.x = _mw(w, 100.0)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(l)
 	return l
 
 
 func _clear() -> void:
-	for c in content.get_children():
-		c.queue_free()
-	for c in footer.get_children():
-		c.queue_free()
+	# detach at once so the old rows stop sizing the glass this frame
+	for box in [content, footer]:
+		for c in box.get_children():
+			box.remove_child(c)
+			c.queue_free()
 
 
 func _l(text: String, c: Color = UITheme.TEXT, size := 12) -> Label:
 	var l := UITheme.label(text, c, size)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 780
+	l.custom_minimum_size.x = _cw()
 	content.add_child(l)
 	return l
 
@@ -213,7 +252,8 @@ func _stats() -> void:
 			var td: Dictionary = DB.titles.get(t, {})
 			var h := _row()
 			var nl := UITheme.label("〖%s〗 %s" % [GS.title_name(t), td.get("desc", "")], UITheme.TEXT)
-			nl.custom_minimum_size.x = 600
+			nl.custom_minimum_size.x = _mw(600.0, 80.0)
+			nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			h.add_child(nl)
 			if GS.title == t:
@@ -235,9 +275,21 @@ func _bag() -> void:
 		nl.custom_minimum_size.x = 200
 		h.add_child(nl)
 		var dl := UITheme.label(it.get("desc", ""), UITheme.DIM)
-		dl.custom_minimum_size.x = 440
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		h.add_child(dl)
+		if GameUI.narrow:
+			# name + button on one line, the description under it
+			nl.custom_minimum_size.x = 0
+			nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			dl.custom_minimum_size.x = _cw() - 12.0
+			var ind := MarginContainer.new()
+			ind.add_theme_constant_override("margin_left", 12)
+			ind.add_theme_constant_override("margin_bottom", 4)
+			ind.add_child(dl)
+			content.add_child(ind)
+		else:
+			dl.custom_minimum_size.x = _mw(440.0, 280.0)
+			dl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			h.add_child(dl)
 		if it.get("kind", "") == "weapon":
 			if GS.weapon == id:
 				h.add_child(UITheme.label("装备中", UITheme.GREEN))
@@ -266,7 +318,7 @@ func _veh_preview(body_id: String, parent: Control, caption: String, parts: Arra
 	var box := _card(Color(0.35, 0.55, 0.7), parent, Color(0.03, 0.05, 0.07, 0.95))
 	box.add_child(UITheme.label(caption, UITheme.GOLD))
 	var stage := Control.new()
-	stage.custom_minimum_size = Vector2(260, 170)
+	stage.custom_minimum_size = Vector2(minf(260.0, _cw() - 16.0), 170)
 	stage.clip_contents = true
 	box.add_child(stage)
 	var ss := RM.sprite_set(str(bd.get("sprite", "veh_" + body_id)))
@@ -291,7 +343,8 @@ func _veh_preview(body_id: String, parent: Control, caption: String, parts: Arra
 
 func _vehicle() -> void:
 	var b := GS.body_data()
-	var pics := _row()
+	var pics := HFlowContainer.new()
+	content.add_child(pics)
 	_veh_preview(GS.vehicle["body"], pics, "当前：" + GS.vehicle_name(), GS.vehicle["parts"])
 	var up0: Dictionary = b.get("upgrade", {})
 	if not up0.is_empty():
@@ -342,7 +395,8 @@ func _vehicle() -> void:
 			any = true
 		var h := _row()
 		var nl := UITheme.label("%s：%s" % [p.get("name", pid), p.get("desc", "")], UITheme.TEXT)
-		nl.custom_minimum_size.x = 480
+		nl.custom_minimum_size.x = _mw(480.0, 170.0)
+		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		h.add_child(nl)
 		var cost: Dictionary = p.get("cost", {})
@@ -385,7 +439,8 @@ func _craft() -> void:
 			var h := _row()
 			var out: Dictionary = r.get("out", {})
 			var nl := UITheme.label("%s ← %s" % [DB.items_text(out), DB.items_text(r.get("in", {}))], UITheme.TEXT)
-			nl.custom_minimum_size.x = 640
+			nl.custom_minimum_size.x = _mw(640.0, 80.0)
+			nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			h.add_child(nl)
 			var b := UITheme.button("制作", func():
@@ -409,7 +464,8 @@ func _craft() -> void:
 		var h := _row()
 		var dmg := float(w.get("atk", 5)) * (1.0 + 0.3 * lv)
 		var nl := UITheme.label("%s +%d   攻击%d   %s" % [w.get("name", DB.item_name(wid)), lv, int(dmg), w.get("desc", "")], UITheme.TEXT)
-		nl.custom_minimum_size.x = 520
+		nl.custom_minimum_size.x = _mw(520.0, 170.0)
+		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		h.add_child(nl)
 		if lv < ups.size():
@@ -434,14 +490,20 @@ func _chat() -> void:
 		Chat.mark_read("pm:" + pm_with)
 	else:
 		Chat.mark_read(chat_ch)
-	var hb := HBoxContainer.new()
+	var hb := BoxContainer.new()
+	hb.vertical = GameUI.narrow
 	hb.add_theme_constant_override("separation", 8)
 	content.add_child(hb)
-	# left: channels, private chats with unread counts first
-	var left := VBoxContainer.new()
-	left.custom_minimum_size.x = 150
+	# left: channels, private chats with unread counts first (a wrapping row
+	# above the messages on a phone)
+	var left: Container
+	if GameUI.narrow:
+		left = HFlowContainer.new()
+	else:
+		left = VBoxContainer.new()
+		left.custom_minimum_size.x = 150
+		left.add_child(UITheme.label("频道", UITheme.DIM))
 	hb.add_child(left)
-	left.add_child(UITheme.label("频道", UITheme.DIM))
 	var chans: Array = [["hall", "", "大厅（%d人）" % Chat.zone_people]]
 	if GS.groups.size() > 0:
 		chans.append(["group", "", "小群"])
@@ -454,7 +516,7 @@ func _chat() -> void:
 		var npc: String = c[1]
 		var n := int(Chat.pm_unread.get(npc, 0)) if ch == "pm" else (int(Chat.unread.get("group", 0)) if ch == "group" else 0)
 		var label: String = c[2] if n == 0 else "● %s  %d" % [c[2], n]
-		var b := UITheme.button(label, func(): chat_ch = ch; pm_with = npc; _render(), 150)
+		var b := UITheme.button(label, func(): chat_ch = ch; pm_with = npc; _render(), 150 if not GameUI.narrow else 0)
 		b.toggle_mode = true
 		b.button_pressed = chat_ch == ch and pm_with == npc
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -489,7 +551,7 @@ func _chat() -> void:
 		var body := str(m.get("t", m.get("text", "")))
 		var t := UITheme.label(body, UITheme.TEXT)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		t.custom_minimum_size.x = mini(420, 14 + body.length() * 12)
+		t.custom_minimum_size.x = mini(mini(420, int(_cw() * 0.8)), 14 + body.length() * 12)
 		v.add_child(t)
 	if chat_ch == "pm" and pm_with != "":
 		footer.add_child(UITheme.button("拉黑", func():
@@ -501,6 +563,7 @@ func _chat() -> void:
 	_input = LineEdit.new()
 	_input.placeholder_text = "说点什么…（回车发送）"
 	_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_input.custom_minimum_size.x = 150
 	_input.text_submitted.connect(_send)
 	footer.add_child(_input)
 	footer.add_child(UITheme.button("发送", func(): _send(_input.text), 60))
@@ -535,7 +598,8 @@ func _rich(text: String, parent: Control, w := 560.0) -> RichTextLabel:
 	rt.bbcode_enabled = true
 	rt.fit_content = true
 	rt.scroll_active = false
-	rt.custom_minimum_size.x = w
+	rt.custom_minimum_size.x = _mw(w, 110.0)
+	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rt.text = text
 	parent.add_child(rt)
 	return rt
@@ -707,6 +771,6 @@ func _help() -> void:
 	for r in rows:
 		var h := _row()
 		var k := UITheme.label(r[0], UITheme.GOLD)
-		k.custom_minimum_size.x = 80
+		k.custom_minimum_size.x = 80 if not GameUI.narrow else 56
 		h.add_child(k)
 		_wl(r[1], UITheme.TEXT, 680, h)

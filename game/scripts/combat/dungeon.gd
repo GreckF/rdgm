@@ -84,7 +84,9 @@ func _mode_road_race() -> void:
 	time_left = float(def.get("time", 300))
 	var length := float(def.get("length", 420))
 	_timer_lbl = UITheme.label("", UITheme.SYS, 16)
-	_timer_lbl.position = Vector2(GameUI.W / 2 - 120, 8)
+	_timer_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_timer_lbl.size = Vector2(240, 20)
+	_timer_lbl.position = Vector2(GameUI.W / 2 - 120, 8.0 if not GameUI.narrow else 100.0)
 	_timer_lbl.add_theme_constant_override("outline_size", 5)
 	_timer_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
 	world.ui.root.add_child(_timer_lbl)
