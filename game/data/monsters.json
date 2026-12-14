@@ -1,0 +1,11 @@
+{
+  "white_head": {"name": "白色大脑袋", "hp": 26, "atk": 4, "speed": 1.8, "size": 0.55, "color": "#e8e4da"},
+  "rat": {"name": "小老鼠", "hp": 8, "atk": 1, "speed": 3.5, "size": 0.28, "color": "#6b5a4a", "flee": true},
+  "bald_rat": {"name": "秃毛老鼠", "hp": 14, "atk": 3, "speed": 3.0, "size": 0.35, "color": "#a08070"},
+  "thorn_ball": {"name": "荆棘球", "hp": 18, "atk": 3, "speed": 2.0, "size": 0.4, "color": "#4a6a2a"},
+  "big_eye": {"name": "大眼怪", "hp": 30, "atk": 5, "speed": 1.8, "size": 0.6, "color": "#7a4a8a"},
+  "boar": {"name": "野猪", "hp": 45, "atk": 7, "speed": 3.2, "size": 0.75, "color": "#4a3a2a", "drop": {"wild_boar_carcass": 1}},
+  "wolfdog": {"name": "黑面獠牙大狼狗", "hp": 40, "atk": 6, "speed": 3.5, "size": 0.6, "color": "#202020"},
+  "green_hair": {"name": "绿毛怪", "hp": 22, "atk": 5, "speed": 2.6, "size": 0.5, "color": "#3fbf3f", "drop": {"green_fur": 3}, "green": true},
+  "shadow": {"name": "", "hp": 99, "atk": 0, "speed": 1.0, "size": 0.8, "color": "#1d2230"}
+}

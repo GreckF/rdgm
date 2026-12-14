@@ -1,0 +1,172 @@
+{
+  "day": 2,
+  "title": "红绿灯与垃圾站",
+  "km_required": 50,
+  "start_time": "05:30",
+  "scenes": {
+    "intro": [
+      {"narr": "一觉睡到清晨五点半，外面黑雾里的吼声渐渐散去。"},
+      {"sys": "【恭喜玩家首夜睡眠质量全区最高，获得称号〖没心没肺小盆友〗！】"},
+      {"title": "carefree"},
+      {"equip_title": "carefree"},
+      {"toast": "已佩戴〖没心没肺小盆友〗：力量、体能、敏捷各+3"},
+      {"think": "三项各加三，比犟种实用多了，换上！"},
+      {"narr": "把小煮锅接上三轮车电源，煮了两个鸡蛋配矿泉水，又绕着车慢跑热身。"},
+      {"stat": {"health": 4, "fatigue": -10}, "quiet": true},
+      {"gift": {
+        "from": "zhonghua",
+        "items": {"chef_breakfast": 1},
+        "then": [
+          {"friend": "zhonghua"},
+          {"pm": "zhonghua", "t": "一顿早饭不算啥，我自己也这么吃，就多给你整了一份而已。"},
+          {"pm": "zhonghua", "t": "大佬，我拖拉机升级卡碎片还差两块，手头铁片、螺丝这些材料也缺，可我手里没啥能拿去公屏换的硬通货……"},
+          {"choice": [
+            {"t": "出2份自热小火锅、2瓶矿泉水和2份金属帮他在公屏换齐，以后多做我一份饭", "if": "count('self_heating_hotpot') >= 2 and count('mineral_water') >= 2 and count('metal') >= 2", "do": [
+              {"take": {"self_heating_hotpot": 2, "mineral_water": 2, "metal": 2}},
+              {"pm": "zhonghua", "t": "你把缺的材料清单发我，我拿手里的自热小火锅、矿泉水和金属去公屏帮你换齐，以后早午晚饭多做我一份就行。", "from_me": true},
+              {"narr": "戚许在交易大厅挂出自热小火锅、矿泉水和金属，很快便从急缺食物的玩家手里换到了两块拖拉机升级碎片和一批零散建材，一并转给了中华小当家。"},
+              {"log": "zhonghua", "t": "第2天：出自热小火锅、矿泉水与金属在公屏帮他换齐二级拖拉机升级材料"},
+              {"mem": "zhonghua", "k": "upgraded", "v": true},
+              {"favor": "zhonghua", "d": 20},
+              {"pm": "zhonghua", "t": "谢谢大哥！碎片和材料全齐了，拖拉机升二级了，灶台连成一体！以后我做好吃的绝对传你一份！"},
+              {"pm": "zhonghua", "t": "悄悄告诉你个秘密：昨天有个1米2高的红衣老头怪物商人吃了我的饭，给了10求生币和厨师工作证！"},
+              {"think": "怪物商人、求生币、工作证……看来站点和职业都藏着大机缘。"}
+            ]},
+            {"t": "“我手头物资也紧，晚点再说。”", "do": [
+              {"pm": "zhonghua", "t": "没事没事，谢谢大佬收下早饭！"}
+            ]}
+          ]}
+        ]
+      }},
+      {"quest": "d2_main"},
+      {"time": "06:00"},
+      {"sys": "【天亮了，今日旅程剩余50公里】"},
+      {"drive": true}
+    ],
+    "d2_shard_box": [
+      {"narr": "刚出发没多远，路肩上就立着一只木箱。"},
+      {"spawn": "box", "sub": "wood", "ahead": 14, "side": "right", "scene": "d2_shard_open"}
+    ],
+    "d2_shard_open": [
+      {"narr": "挑开箱盖，里面没有怪物，只静静躺着一张泛着微光的残片。"},
+      {"sys": "【恭喜获得载具升级卡碎片（1/6）】"},
+      {"give": {"vehicle_card_shard": 1}},
+      {"quest": "d2_main", "done": "shard"},
+      {"think": "凑齐 6 块就能合成载具升级卡，升到二级车斗能大一倍、还能解锁制作台分解功能！"}
+    ],
+    "d2_mofa_shards": [
+      {"pm": "mofa", "t": "大佬在吗？我开出两块载具升级卡碎片，但我这大卡车越升越费油，我根本不想升！"},
+      {"think": "果然，大卡车是油老虎，他巴不得把车缩小呢。"},
+      {"offer": {
+        "from": "mofa",
+        "give": {"vehicle_card_shard": 2},
+        "want": {"gasoline": 1},
+        "text": "1单位汽油（再附赠一碗挂面最好！）换我2块载具升级卡碎片！",
+        "on_accept": [
+          {"if": "has('dried_noodles')", "then": [{"take": {"dried_noodles": 1}, "quiet": true}]},
+          {"log": "mofa", "t": "第2天：1单位汽油+挂面换了2块载具升级卡碎片"},
+          {"favor": "mofa", "d": 10},
+          {"pm": "mofa", "t": "大佬够意思！以后再开出碎片第一个问你！"}
+        ],
+        "on_reject": [
+          {"pm": "mofa", "t": "那我先留着，大佬想要随时喊我！"}
+        ]
+      }},
+      {"toast": "魔法少男发来碎片交易请求，可在光屏·交易中查看"}
+    ],
+    "d2_traffic_light": [
+      {"narr": "前方公路突然横着一根高耸的红绿灯，红灯正刺眼地亮着。"},
+      {"sys": "【红灯停，绿灯行。红灯倒计时：5分钟。】"},
+      {"narr": "一群奇形怪状的怪物排着队慢悠悠横穿马路，一只绿毛怪还冲着三轮车龇牙挑衅。"},
+      {"choice": [
+        {"t": "稳稳停在白线后，无视怪物挑衅，等绿灯亮起再走", "do": [
+          {"think": "新手保护期内只要守规矩，它们根本不敢动手。"},
+          {"time_add": 5},
+          {"narr": "五分钟倒计时结束，怪物群骂骂咧咧地走远，戚许趁停车间隙顺手把白线边散落的铁钉收进背包。"},
+          {"sys": "【遵守交通规则通过路口，恭喜获得铁钉×30】"},
+          {"give": {"nail": 30}},
+          {"quest": "d2_main", "done": "nails"},
+          {"think": "绿灯亮了，前方路面上好像还有几撮散落的碎钉，待会儿开车绕着点走。"}
+        ]},
+        {"t": "趁怪物没注意强行闯红灯", "do": [
+          {"narr": "刚压过白线，路边怪物顿时扑上来狂砸车身，戚许狼狈挣脱，根本没来得及捡路边的铁钉！"},
+          {"stat": {"health": -12, "fatigue": 10}},
+          {"sys": "【警告：违反交通规则！健康值-12，疲劳+10】"},
+          {"think": "亏大了，不仅挨了顿打，连白线边的铁钉都没顾上捡……以后遇到红灯还是老老实实等吧。"}
+        ]}
+      ]}
+    ],
+    "d2_junkyard": [
+      {"narr": "路边一块蓝色路牌掠过——“前方 500 米经过服务区”。"},
+      {"narr": "空气里顿时飘来一股刺鼻的酸臭味，远处腾起淡绿色的雾气。"},
+      {"think": "这味儿错不了，是垃圾站！正好进去薅一波大件工具！"},
+      {"drive": false},
+      {"say": "bear", "t": "垃圾站重地，进入请交费。"},
+      {"choice": [
+        {"t": "大声喊出：“新手保护期免费！”", "do": [
+          {"me": "新手保护期免费！"},
+          {"say": "bear", "t": "……口令正确，请进入。"},
+          {"sys": "【恭喜玩家主动触发隐藏口令，获得称号〖白嫖怪〗！】"},
+          {"title": "freeloader"},
+          {"quest": "d2_main", "done": "junkyard"},
+          {"goto": "d2_junkyard_loot"}
+        ]},
+        {"t": "直接离开继续赶路", "do": [
+          {"think": "先留个心眼，不过以后遇到站点一定要记得喊口令。"},
+          {"drive": true}
+        ]}
+      ]}
+    ],
+    "d2_junkyard_loot": [
+      {"narr": "进站后，戚许一头扎进垃圾山深处仔细翻找了整整一个小时，塞满背包又扛出一大箱杂物，门口的大黑熊看得满脸嫌弃。"},
+      {"time_add": 60},
+      {"give": {
+        "workbench": 1, "nylon_rope": 1, "solar_charger_broken": 1, "yoga_mat": 1,
+        "stale_bread": 10, "expired_yogurt": 3, "half_sausage": 1, "sweet_cake": 2,
+        "dirty_bun": 1, "muddy_water": 2, "rice_cracker": 1, "instant_noodles": 2,
+        "tableware": 1, "iron_wire": 8, "rubber": 2
+      }},
+      {"sys": "【触发关键搜刮条件，恭喜玩家获得〖废品回收工〗工作证！可免费进入垃圾站，并扫描估价出售废品！】"},
+      {"job": "junk"},
+      {"give": {"scrap_worker_badge": 1}, "quiet": true},
+      {"favor": "elephant", "d": 17},
+      {"quest": "d2_main", "done": "badge"},
+      {"ask": "已获得〖废品回收工〗工作证，是否顺便去垃圾站柜台出售废品或再逛逛？", "yes": "去柜台看看", "no": "直接清洗出站", "then": [
+        {"station": "junkyard"}
+      ]},
+      {"narr": "离开垃圾站前，戚许用生活用水把自己从头到脚洗净换上干净衣服，脏衣服留着当抹布。"},
+      {"think": "制作台、太阳能小电箱、废品回收工工作证……这一趟赚翻了！白天先继续赶路，晚上再慢慢整理。"},
+      {"drive": true}
+    ],
+    "d2_km50": [
+      {"quest": "d2_main", "done": "km50"},
+      {"toast": "今日 50 公里任务已完成！"}
+    ],
+    "d2_night": [
+      {"narr": "晚上 9 点停车扎营，车斗里塞满了从垃圾站搬回来的宝贝。"},
+      {"chat": "hall", "from": "guodegang", "t": "我有三支抗疲劳口服液，一支减20疲劳点！换点铁片螺丝橡胶，载具快升二级了！"},
+      {"choice": [
+        {"t": "私聊锅得缸换抗疲劳口服液（铁块/橡胶）", "if": "has('iron_block', 2) and has('rubber', 1)", "do": [
+          {"take": {"iron_block": 2, "rubber": 1}},
+          {"give": {"anti_fatigue_liquid": 3}},
+          {"friend": "guodegang"},
+          {"log": "guodegang", "t": "第2天：用材料换了3支抗疲劳口服液"},
+          {"favor": "guodegang", "d": 8},
+          {"pm": "guodegang", "t": "好嘞，成交！跟你交易就是痛快！"}
+        ]},
+        {"t": "暂时不换", "do": []}
+      ]},
+      {"narr": "把瑜伽垫对折铺在车斗里，今晚终于不用直接硌铁板了。"},
+      {"toast": "整理好背包后点击“扎营休息”进入第 3 天"}
+    ]
+  },
+  "triggers": [
+    {"id": "d2_morning", "when": {"on": "morning"}, "scene": "intro"},
+    {"id": "d2_shard", "when": {"km": 2}, "scene": "d2_shard_box"},
+    {"id": "d2_mofa", "when": {"km": 16}, "scene": "d2_mofa_shards"},
+    {"id": "d2_tl", "when": {"km": 30}, "scene": "d2_traffic_light"},
+    {"id": "d2_jy", "when": {"km": 46}, "scene": "d2_junkyard"},
+    {"id": "d2_km50", "when": {"km": 50}, "scene": "d2_km50"},
+    {"id": "d2_night", "when": {"on": "night"}, "scene": "d2_night"}
+  ]
+}

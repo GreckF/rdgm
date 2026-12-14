@@ -1,0 +1,69 @@
+{
+  "_doc": "Claude 维护。把小说事件搬到公路上：scene id -> pre（场景开始前）/ post（场景结束后）的命令。stage 命令见 game/scripts/road/stage.gd。",
+  "scenes": {
+    "d2_traffic_light": {
+      "pre": [
+        {"stage": "traffic_light", "ahead": 9, "monsters": ["green_hair", "rat", "white_head", "green_hair", "bald_rat", "rat"]}
+      ],
+      "post": [
+        {"stage": "light_green"},
+        {"stage": "props", "tag": "d2_nails", "items": [{"kind": "nails", "sub": "nails", "ahead": 7, "lane": 1}, {"kind": "nails", "sub": "nails", "ahead": 8.5, "lane": 2}]}
+      ]
+    },
+    "d2_junkyard": {
+      "pre": [{"stage": "station", "id": "junkyard", "ahead": 18}],
+      "post": [{"stage": "pull_out"}]
+    },
+    "d4_niubi": {
+      "pre": [
+        {"stage": "parallel_road", "ahead": 2, "length": 700},
+        {"wait": 1.5},
+        {"stage": "merge_car", "sub": "van_silver", "name": "牛逼plus", "tag": "van", "ahead": 10}
+      ],
+      "post": [{"stage": "leave", "tag": "van", "fade": true}]
+    },
+    "d4_lizhi": {
+      "pre": [{"stage": "alongside", "sub": "ebike", "name": "李智", "bag": true, "tag": "lizhi"}],
+      "post": [{"stage": "leave", "tag": "lizhi", "fade": true}]
+    },
+    "d6_box1": {
+      "pre": [
+        {"stage": "props", "tag": "d6box", "items": [
+          {"kind": "box", "sub": "wood", "ahead": 5, "side": "right"},
+          {"kind": "box", "sub": "wood", "ahead": 7.5, "side": "right"},
+          {"kind": "box", "sub": "wood", "ahead": 10, "side": "right"}]},
+        {"stage": "stop", "time": 2.0}
+      ],
+      "post": [{"stage": "clear", "tag": "d6box"}]
+    },
+    "d7_green_order": {
+      "pre": [{"stage": "traffic_light", "ahead": 9, "monsters": ["green_hair", "green_hair", "green_hair", "green_hair", "green_hair", "green_hair"]}],
+      "post": [{"stage": "light_green"}]
+    },
+    "d7_gas_station": {
+      "pre": [
+        {"stage": "traffic_light", "ahead": 8, "monsters": []},
+        {"wait": 1.5},
+        {"stage": "light_green"},
+        {"stage": "station", "id": "gas", "ahead": 20}
+      ],
+      "post": [{"stage": "pull_out"}]
+    },
+    "d7_monster_shop": {
+      "pre": [
+        {"stage": "traffic_light", "ahead": 8, "monsters": ["green_hair", "rat"]},
+        {"wait": 1.5},
+        {"stage": "light_green"},
+        {"stage": "station", "id": "monster_shop", "ahead": 20}
+      ],
+      "post": [{"stage": "pull_out"}]
+    },
+    "d7_night": {
+      "pre": [
+        {"stage": "props", "tag": "d7box", "items": [{"kind": "box", "sub": "silver", "ahead": 5, "side": "right"}]},
+        {"stage": "stop", "time": 2.0}
+      ],
+      "post": [{"stage": "clear", "tag": "d7box"}]
+    }
+  }
+}

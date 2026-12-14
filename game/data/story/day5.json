@@ -1,0 +1,97 @@
+{
+  "day": 5,
+  "title": "副本：速度与激情",
+  "km_required": 60,
+  "start_time": "06:00",
+  "scenes": {
+    "intro": [
+      {"narr": "晨练完戴上新开出的防疲劳墨镜，刺眼阳光瞬间变成柔和的低饱和滤镜，眼睛舒服极了。"},
+      {"sys": "【第 5 天开始，今日规定行驶 60 公里。上午 10:00 开启一星副本《速度与激情》。】"},
+      {"quest": "d5_main"},
+      {"drive": true}
+    ],
+    "d5_dungeon_notice": [
+      {"drive": false},
+      {"sys": "【09:55 通知：一星副本《速度与激情》即将开启！20 人同组竞技，击杀绿毛怪每只 +20 分。】"},
+      {"narr": "刚传送进备战区，右侧骑电动车的姑娘就被一名嚣张的摩托车男恶意别停，撞上了戚许的车斗！"},
+      {"say": "moto_man", "t": "俩小姑娘开破电车？乖乖把物资留下！"},
+      {"say": "ev_girl", "t": "不用下去，我有好东西！"},
+      {"narr": "电动车女孩扬手甩出一枚毒气弹砸中摩托车，摩托车男三秒不到就倒地抽搐。女孩扇了他一巴掌拿走打火机。"},
+      {"choice": [
+        {"t": "下车补刀绝后患，并用工作证回收这辆崭新摩托车", "do": [
+          {"narr": "戚许毫不手软地补了一刀，拿出废品回收工工作证对准摩托车一扫——"},
+          {"sys": "【废品回收工你好，WOW！崭新摩托车磨损度3％，零件完好，判定为119个求生币，确定出售吗？】"},
+          {"stat": {"coins": 119}},
+          {"favor": "ev_girl", "d": 15},
+          {"say": "ev_girl", "t": "咱们快走吧，马上发枪了！"},
+          {"quest": "d5_main", "done": "moto"},
+          {"think": "119 求生币到手！发令枪要响了，进副本！"}
+        ]},
+        {"t": "不管摩托车男，直接回起跑线准备出发", "do": [
+          {"say": "ev_girl", "t": "咱们快走吧，马上发枪了！"}
+        ]}
+      ]},
+      {"drive": true},
+      {"dungeon": "speed_passion"}
+    ],
+    "d5_dungeon_after": [
+      {"if": "val('dg_kills') >= 20", "then": [
+        {"quest": "d5_main", "done": "green_bane"}
+      ]},
+      {"narr": "终点光屏亮起金字榜单——本场积分结算完毕！"},
+      {"if": "val('dg_rank') <= 3", "then": [
+        {"sys": "【恭喜玩家{nick}在《速度与激情》中名列前茅，获得小组前列特等奖：塑料×10、铁块×10、皮革×10、橡胶×10、螺丝钉×10、袖珍橙子树种子×1、迷你花盆×1、植物营养液×10！】"},
+        {"give": {
+          "plastic": 10, "iron_block": 10, "leather": 10, "rubber": 10, "screw": 10,
+          "orange_tree_seed": 1, "mini_flowerpot": 1, "plant_nutrient": 10
+        }},
+        {"sys": "【恭喜玩家戚许〖{nick}〗在华国88大区《速度与激情》副本中斩获顶尖积分！是否全区公告以领取大区额外奖励？】"},
+        {"ask": "全区公告并领取大区额外奖励？", "yes": "公告", "no": "低调", "then": [
+          {"banner": "【华国88大区公告：玩家{nick}在《速度与激情》副本中荣登大区积分榜首！】"},
+          {"sys": "【恭喜获得中级背包扩容卡×1（背包+100格）、载具升级卡碎片×2！】"},
+          {"bag": 100},
+          {"give": {"vehicle_card_shard": 2}},
+          {"chat": "hall", "from": "random", "t": "无敌大佬隐藏得太好了，竟然还和我们一起装普通人！"}
+        ], "else": [
+          {"sys": "【已选择匿名结算，发放基础扩容奖励：背包+60格、载具升级卡碎片×1。】"},
+          {"bag": 60},
+          {"give": {"vehicle_card_shard": 1}},
+          {"think": "低调行事也好，先把奖励稳稳装进口袋。"}
+        ]}
+      ], "else": [
+        {"sys": "【副本结算完成！虽未进入前三，但成功完成《速度与激情》试炼，发放参与鼓励奖：袖珍橙子树种子×1、迷你花盆×1、植物营养液×5、初级背包扩容卡×1（背包+50格）、载具升级卡碎片×1。】"},
+        {"bag": 50},
+        {"give": {
+          "orange_tree_seed": 1, "mini_flowerpot": 1, "plant_nutrient": 5,
+          "vehicle_card_shard": 1
+        }},
+        {"chat": "hall", "from": "random", "t": "这《速度与激情》副本也太卷了，前面那几位猛人狂刷绿毛怪，咱们能活着出来就不错了。"},
+        {"think": "这次副本名次不算理想，好在拿到了参与鼓励奖，回头得抓紧补足物资。"}
+      ]},
+      {"quest": "d5_main", "done": "dungeon"},
+      {"drive": true}
+    ],
+    "d5_km60": [
+      {"quest": "d5_main", "done": "km60"},
+      {"toast": "今日里程已达标（当前 {km} 公里）！"}
+    ],
+    "d5_night": [
+      {"narr": "回到公路已经是傍晚，戚许把称号换回〖没心没肺小盆友〗，喝了一包金银花柚子汁，把全部物资规整进大背包。"},
+      {"equip_title": "carefree"},
+      {"narr": "最后将袖珍橙子树种子埋进迷你花盆，洒上植物营养液，用绳子稳稳绑在车座内侧。"},
+      {"part": "orange_tree"},
+      {"if": "has('orange_tree_seed')", "then": [{"take": {"orange_tree_seed": 1}, "quiet": true}]},
+      {"if": "has('mini_flowerpot')", "then": [{"take": {"mini_flowerpot": 1}, "quiet": true}]},
+      {"quest": "d5_main", "done": "plant"},
+      {"think": "再过两天新手保护期就结束了，得抓紧准备保暖和三级载具。"},
+      {"toast": "点击“扎营休息”进入第 6 天"}
+    ]
+  },
+  "triggers": [
+    {"id": "d5_morning", "when": {"on": "morning"}, "scene": "intro"},
+    {"id": "d5_dungeon", "when": {"time": "09:55"}, "scene": "d5_dungeon_notice"},
+    {"id": "d5_dungeon_done", "when": {"on": "dungeon_done", "id": "speed_passion"}, "scene": "d5_dungeon_after"},
+    {"id": "d5_km60", "when": {"km": 60}, "scene": "d5_km60"},
+    {"id": "d5_night", "when": {"on": "night"}, "scene": "d5_night"}
+  ]
+}

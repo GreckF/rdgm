@@ -1,0 +1,120 @@
+{
+  "day": 3,
+  "title": "制作台、电线与公屏风波",
+  "km_required": 50,
+  "start_time": "06:00",
+  "scenes": {
+    "intro": [
+      {"narr": "清晨六点，瑜伽垫果然舒服多了，戚许活动完筋骨发动三轮车。"},
+      {"if": "not flag('wand_used') and not has('magic_wand')", "then": [
+        {"pm": "mofa", "t": "大佬，我那根淡粉色魔法棒还没卖出去，真的超好用，2单位汽油要不要考虑下？"},
+        {"offer": {
+          "from": "mofa",
+          "give": {"magic_wand": 1},
+          "want": {"gasoline": 2},
+          "text": "电车专用魔法棒，带自动清洁隐藏效果！",
+          "on_accept": [
+            {"look": "pink", "fx": true},
+            {"set": "wand_used"},
+            {"log": "mofa", "t": "第3天：2单位汽油换了淡粉色魔法棒"}
+          ]
+        }}
+      ]},
+      {"quest": "d3_main"},
+      {"sys": "【第 3 天开始，今日旅程剩余50公里】"},
+      {"drive": true}
+    ],
+    "d3_km50": [
+      {"quest": "d3_main", "done": "km50"},
+      {"think": "白天先拼命赶路，把里程数刷上去，垃圾站的收获等晚上停下来再统一上架处理。"},
+      {"toast": "今日 50 公里已完成，继续赶路可提升第 7 天排名"}
+    ],
+    "d3_night": [
+      {"narr": "晚上 9 点准时停车。戚许先把未开封的旺旺雪饼和泡面留给自己，剩下的垃圾站食物全挂上了交易区。"},
+      {"chat": "hall", "from": "me", "t": "交易区上了很多食物，需要的直接发起交易，拒绝后不讲价。"},
+      {"narr": "不到三分钟，交易提示刷了个屏！"},
+      {"if": "has('stale_bread')", "then": [{"take": {"stale_bread": 8}, "quiet": true}]},
+      {"if": "has('expired_yogurt')", "then": [{"take": {"expired_yogurt": 2}, "quiet": true}]},
+      {"if": "has('dirty_bun')", "then": [{"take": {"dirty_bun": 1}, "quiet": true}]},
+      {"if": "has('half_sausage')", "then": [{"take": {"half_sausage": 1}, "quiet": true}]},
+      {"if": "has('sweet_cake')", "then": [{"take": {"sweet_cake": 1}, "quiet": true}]},
+      {"give": {"glass": 2, "rubber": 1, "toilet_paper": 2, "wood_block": 5, "battery": 3}},
+      {"pm": "mofa", "t": "谢谢大佬！全麦面包和酸奶太救命了，3块电池已发过去！"},
+      {"pm": "mofa", "t": "有升级碎片或其他稀罕玩意儿，我一定第一时间找你。"},
+      {"log": "mofa", "t": "第3天：全麦面包+酸奶换了他3块电池"},
+      {"narr": "顺手拉黑了几个拿“美照换面包”“香吻换蛋糕”的白嫖怪。"},
+      {"quest": "d3_main", "done": "sell_junk"},
+      {"goto": "d3_workbench"}
+    ],
+    "d3_workbench": [
+      {"narr": "清空车斗后，戚许用结实的尼龙绳把废旧制作台牢牢绑在三轮车车尾，站上去蹦了两下纹丝不动。"},
+      {"part": "workbench"},
+      {"if": "has('workbench')", "then": [{"take": {"workbench": 1}, "quiet": true}]},
+      {"if": "has('nylon_rope')", "then": [{"take": {"nylon_rope": 1}, "quiet": true}]},
+      {"quest": "d3_main", "done": "workbench"},
+      {"narr": "紧接着拿出损坏的太阳能移动小电箱——修复需要铁丝×8、电线×1、橡胶×2，唯独缺一根电线。"},
+      {"chat": "hall", "from": "me", "t": "高价收一根电线，有的直接私聊。"},
+      {"chat": "hall", "from": "tiantianquan", "t": "大佬收电线干嘛呀？我不太敢随便换呢……", "wait": 0.8},
+      {"chat": "hall", "from": "random", "t": "卧槽，无敌大佬这么快就要进入电气时代了吗？", "wait": 0.8},
+      {"pm": "p1212", "t": "我有电线！至少给我能吃饱一顿饭的食物和两瓶水！"},
+      {"think": "狮子大开口，直接无视。"},
+      {"pm": "guodegang", "t": "大佬！我刚好有一根电线，直接发你吧！刚用木头换了你的全麦面包，不要物资了。"},
+      {"friend": "guodegang"},
+      {"give": {"electric_wire": 1}},
+      {"choice": [
+        {"t": "煮一碗热腾腾的挂面回礼给锅得缸", "do": [
+          {"if": "has('dried_noodles')", "then": [{"take": {"dried_noodles": 1}, "quiet": true}]},
+          {"pm": "guodegang", "t": "一碗热挂面，趁热吃。", "from_me": true},
+          {"log": "guodegang", "t": "第3天：送来电线，回礼一碗热挂面"},
+          {"favor": "guodegang", "d": 15},
+          {"gift": {"from": "guodegang", "items": {"disposable_cup": 2}}}
+        ]},
+        {"t": "口头道谢收下电线", "do": [
+          {"pm": "guodegang", "t": "多谢，欠你个人情。", "from_me": true},
+          {"log": "guodegang", "t": "第3天：免费送来一根电线"}
+        ]}
+      ]},
+      {"narr": "把损坏的太阳能小电箱放上制作台，轰隆一阵轻响，崭新的全自动太阳能充电器修复成功！"},
+      {"if": "has('solar_charger_broken')", "then": [{"take": {"solar_charger_broken": 1}, "quiet": true}]},
+      {"if": "has('iron_wire', 8)", "then": [{"take": {"iron_wire": 8}, "quiet": true}]},
+      {"if": "has('electric_wire')", "then": [{"take": {"electric_wire": 1}, "quiet": true}]},
+      {"if": "has('rubber', 2)", "then": [{"take": {"rubber": 2}, "quiet": true}]},
+      {"give": {"solar_charger": 1}, "quiet": true},
+      {"part": "solar"},
+      {"quest": "d3_main", "done": "solar"},
+      {"if": "flag('wand_used') or has('magic_wand')", "then": [
+        {"me": "啦啦哈呜呜，嘎巴嘎巴，变身！"},
+        {"narr": "沾满灰尘的三轮车瞬间焕然一新，连绑在车尾的破旧制作台也被翻新得粉嫩发亮！"},
+        {"sys": "【物品说明变更：废旧的制作台 → 可爱女孩子的美丽制作台】"}
+      ]},
+      {"goto": "d3_drama"}
+    ],
+    "d3_drama": [
+      {"chat": "hall", "from": "guangming", "t": "科普一下大家：青铜箱开出的黑色石头是初级空间石，能给背包扩容10格！", "wait": 1.0},
+      {"chat": "hall", "from": "p1212", "t": "@{nick} 私聊不回？坑普通玩家算什么大佬！快退还空间石，不然补我5瓶水5份吃的！", "wait": 1.0},
+      {"chat": "hall", "from": "guangming", "t": "大家都不容易，都别吵了，大佬物资多，不如补人家一点？", "wait": 0.8},
+      {"think": "交易时你情我愿，现在知道值钱了想反悔？"},
+      {"choice": [
+        {"t": "在公屏反问后直接拉黑 1212", "do": [
+          {"chat": "hall", "from": "me", "t": "那以后咱们所有人交易，只要想反悔都可以随时让对方补东西，对不对？"},
+          {"block": "p1212"},
+          {"chat": "hall", "from": "mofa", "t": "交易完反悔算什么本事！我站无敌大佬这边！", "wait": 0.6},
+          {"chat": "hall", "from": "guodegang", "t": "买定离手，脸皮也太厚了吧？", "wait": 0.6},
+          {"chat": "hall", "from": "ouhuang", "t": "1212你真没种，当时不是人家一包一水救你命？"}
+        ]},
+        {"t": "懒得废话，直接拉黑 1212 关光屏", "do": [
+          {"block": "p1212"},
+          {"chat": "hall", "from": "guodegang", "t": "交易完成还反悔，真下头！"}
+        ]}
+      ]},
+      {"quest": "d3_main", "done": "drama"},
+      {"narr": "关掉光屏练了一会儿刀，明天公里数就要涨了，早点歇息。"},
+      {"toast": "点击“扎营休息”进入第 4 天"}
+    ]
+  },
+  "triggers": [
+    {"id": "d3_morning", "when": {"on": "morning"}, "scene": "intro"},
+    {"id": "d3_km50", "when": {"km": 50}, "scene": "d3_km50"},
+    {"id": "d3_night", "when": {"on": "night"}, "scene": "d3_night"}
+  ]
+}

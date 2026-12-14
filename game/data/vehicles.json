@@ -1,0 +1,39 @@
+{
+  "bodies": {
+    "tri1": {
+      "name": "全新农用电动三轮车", "name_pink": "全新农用粉嫩电动三轮车",
+      "sprite": "veh_tri1", "looks": ["blue", "pink"], "speed": 50, "range_km": 170,
+      "desc": "农用不带棚的电动三轮车，蓝色，粗犷，看着就很有安全感。",
+      "upgrade": {
+        "to": "tri2",
+        "cost": {"vehicle_upgrade_card_lv2": 1, "iron_block": 10, "nail": 10, "rubber": 2, "battery": 3, "glass": 2, "plastic": 3, "ev_headlight": 1}
+      }
+    },
+    "tri2": {
+      "name": "二级农用电动三轮车", "name_pink": "二级粉嫩电动三轮车",
+      "sprite": "veh_tri2", "looks": ["blue", "pink"], "speed": 70, "range_km": 220,
+      "desc": "车斗加长一倍，带上了蕾丝边的车棚，终于能把腿伸直睡觉了。制作台解锁分解功能。",
+      "upgrade": {
+        "to": "truck",
+        "cost": {"vehicle_upgrade_card_lv3": 1, "iron_block": 20, "rebar": 8, "glass": 10, "solar_charger": 1, "ecu_component": 1, "battery": 30}
+      }
+    },
+    "truck": {
+      "name": "粉嫩垃圾车", "name_pink": "粉嫩垃圾车",
+      "sprite": "veh_truck", "looks": ["pink"], "speed": 100, "range_km": 320,
+      "desc": "三级新能源小货车，车斗3×2×2米，太阳能板与车顶融为一体，后视镜套着针织套。"
+    }
+  },
+  "parts": {
+    "workbench": {"name": "制作台", "desc": "绑在车尾的制作台，可以制作、修理、强化武器。", "cost": {"workbench": 1, "nylon_rope": 1}},
+    "solar": {"name": "太阳能充电板", "desc": "白天日照时自动给电池回电。", "cost": {"solar_charger": 1}},
+    "batteries": {"name": "备用电池组", "desc": "车上多挂一组电池，续航翻倍。", "cost": {"battery": 6, "electric_wire": 2, "iron_sheet": 2}},
+    "condenser": {"name": "全自动凝水器", "desc": "夜里自动凝出干净的饮用水（每晚+2矿泉水）。", "cost": {"condenser": 1}},
+    "orange_tree": {"name": "袖珍橙子树", "desc": "车斗里种一棵橙子树，每天早上结一个橙子。", "cost": {"orange_tree_seed": 1, "mini_flowerpot": 1, "plant_nutrient": 1}},
+    "bullbar": {"name": "防撞杠", "desc": "车头焊一圈钢筋防撞杠，撞怪物不伤车。", "cost": {"rebar": 4, "iron_block": 8}},
+    "lightbar": {"name": "车顶探照灯", "desc": "夜里照得更远。", "cost": {"ev_headlight": 1, "glass": 3, "electric_wire": 2}},
+    "spikes": {"name": "车身尖刺", "desc": "车身一圈钉子尖刺，扒车的怪物会被扎退。", "cost": {"nail": 30, "iron_sheet": 4}},
+    "armor": {"name": "铁皮装甲", "desc": "车斗外侧铆上铁皮。", "cost": {"iron_sheet": 10, "rebar": 6}},
+    "crystal": {"name": "火晶石灯", "desc": "车头挂一枚火晶石，夜里自带暖光。", "cost": {"fire_crystal": 1}}
+  }
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.res binary
+*.png binary
+*.ogg binary
+*.woff2 binary
+*.tpz binary

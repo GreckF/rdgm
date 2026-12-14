@@ -1,0 +1,2459 @@
+{
+  "compressed_biscuit": {
+    "name": "压缩饼干",
+    "kind": "food",
+    "value": 1.0,
+    "stack": 99,
+    "desc": "最基础的公路求生硬通货，饱腹但太难吃。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -5
+        }
+      }
+    ],
+    "tags": [
+      "basic_food",
+      "staple"
+    ]
+  },
+  "dried_noodles": {
+    "name": "挂面",
+    "kind": "food",
+    "value": 1.5,
+    "stack": 50,
+    "desc": "开局抢到的挂面，配小煮锅煮一碗热乎又顶饿。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -8
+        }
+      }
+    ],
+    "tags": [
+      "staple",
+      "cookable"
+    ]
+  },
+  "cooked_noodles": {
+    "name": "煮好的挂面",
+    "kind": "food",
+    "value": 2.5,
+    "stack": 20,
+    "desc": "热气腾腾的一碗挂面，在公路上格外暖胃。",
+    "use": [
+      {
+        "stat": {
+          "health": 2,
+          "fatigue": -12
+        }
+      }
+    ],
+    "tags": [
+      "hot_food",
+      "staple"
+    ]
+  },
+  "egg": {
+    "name": "鸡蛋",
+    "kind": "food",
+    "value": 0.8,
+    "stack": 50,
+    "desc": "开局抢到的鲜鸡蛋，补充蛋白质的好东西。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -4
+        }
+      }
+    ],
+    "tags": [
+      "ingredient",
+      "cookable"
+    ]
+  },
+  "salt": {
+    "name": "食用盐",
+    "kind": "misc",
+    "value": 1.0,
+    "stack": 20,
+    "desc": "做饭离不开的基础调料。",
+    "tags": [
+      "seasoning"
+    ]
+  },
+  "mineral_water": {
+    "name": "矿泉水",
+    "kind": "drink",
+    "value": 1.2,
+    "stack": 99,
+    "desc": "550ml 装矿泉水，干净的饮用水永远紧俏。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -5
+        }
+      }
+    ],
+    "tags": [
+      "water",
+      "drink"
+    ]
+  },
+  "domestic_water": {
+    "name": "生活用水",
+    "kind": "drink",
+    "value": 0.5,
+    "stack": 99,
+    "desc": "500ml 生活用水，适合洗漱、冲洗轮胎，不宜直接饮用。",
+    "tags": [
+      "water",
+      "wash"
+    ]
+  },
+  "muddy_water": {
+    "name": "比较浑浊的水",
+    "kind": "drink",
+    "value": 0.4,
+    "stack": 50,
+    "desc": "从垃圾站翻出的浑浊水，需要煮沸沉淀后才能喝。",
+    "use": [
+      {
+        "stat": {
+          "health": -1,
+          "fatigue": -3
+        }
+      }
+    ],
+    "tags": [
+      "water",
+      "junkyard",
+      "scrap"
+    ],
+    "scrap_price": 0.05,
+    "scrap_note": "浑浊污水，只收塑料瓶钱。"
+  },
+  "meat_bun": {
+    "name": "鲜肉包",
+    "kind": "food",
+    "value": 1.5,
+    "stack": 50,
+    "desc": "白银箱开出的鲜肉大包，松软多汁，极受欢迎的交易硬通货。",
+    "use": [
+      {
+        "stat": {
+          "health": 2,
+          "fatigue": -10
+        }
+      }
+    ],
+    "tags": [
+      "hot_food",
+      "staple"
+    ]
+  },
+  "self_heating_rice": {
+    "name": "自热米饭",
+    "kind": "food",
+    "value": 2.5,
+    "stack": 30,
+    "desc": "加水就能吃的热米饭，赶路时的改善伙食。",
+    "use": [
+      {
+        "stat": {
+          "health": 2,
+          "fatigue": -12
+        }
+      }
+    ],
+    "tags": [
+      "hot_food",
+      "staple"
+    ]
+  },
+  "self_heating_hotpot": {
+    "name": "自热小火锅",
+    "kind": "food",
+    "value": 3.5,
+    "stack": 20,
+    "desc": "香辣过瘾的自热小火锅，在公路上能馋哭隔壁玩家。",
+    "use": [
+      {
+        "stat": {
+          "health": 3,
+          "fatigue": -15
+        }
+      }
+    ],
+    "tags": [
+      "hot_food"
+    ]
+  },
+  "whole_wheat_bread": {
+    "name": "全麦面包",
+    "kind": "food",
+    "value": 1.2,
+    "stack": 50,
+    "desc": "朴实管饱的全麦面包，边开车边啃正合适。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -7
+        }
+      }
+    ],
+    "tags": [
+      "basic_food",
+      "staple"
+    ]
+  },
+  "stale_bread": {
+    "name": "略微变质的全麦面包",
+    "kind": "food",
+    "value": 0.7,
+    "stack": 50,
+    "desc": "垃圾站捡来的全麦面包，肠胃差吃了可能会拉肚子。",
+    "use": [
+      {
+        "stat": {
+          "health": -1,
+          "fatigue": -6
+        }
+      }
+    ],
+    "tags": [
+      "basic_food",
+      "junkyard",
+      "scrap"
+    ],
+    "scrap_price": 0.1,
+    "scrap_note": "临期变质面包，垃圾站愿意当饲料收。"
+  },
+  "expired_yogurt": {
+    "name": "过期两天的酸奶",
+    "kind": "drink",
+    "value": 0.6,
+    "stack": 30,
+    "desc": "刚过期两天的酸奶，喝了可能轻微掉健康但饿极了照样抢手。",
+    "use": [
+      {
+        "stat": {
+          "health": -1,
+          "fatigue": -5
+        }
+      }
+    ],
+    "tags": [
+      "drink",
+      "junkyard",
+      "scrap"
+    ],
+    "scrap_price": 0.1,
+    "scrap_note": "过期酸奶，瓶子比里面的值钱。"
+  },
+  "half_sausage": {
+    "name": "半截火腿肠",
+    "kind": "food",
+    "value": 0.8,
+    "stack": 50,
+    "desc": "只剩半截的火腿肠，好歹带点肉味。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -5
+        }
+      }
+    ],
+    "tags": [
+      "basic_food",
+      "junkyard"
+    ]
+  },
+  "sausage": {
+    "name": "火腿肠",
+    "kind": "food",
+    "value": 1.2,
+    "stack": 50,
+    "desc": "完整的火腿肠，开箱常见即食肉类。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -7
+        }
+      }
+    ],
+    "tags": [
+      "basic_food"
+    ]
+  },
+  "sweet_cake": {
+    "name": "巨甜草莓蛋糕",
+    "kind": "food",
+    "value": 1.0,
+    "stack": 20,
+    "desc": "甜到发齁的草莓蛋糕，戚许吃一口就想扔，饿久的人却当宝贝。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -8
+        }
+      }
+    ],
+    "tags": [
+      "snack",
+      "junkyard"
+    ]
+  },
+  "dirty_bun": {
+    "name": "脏脏包",
+    "kind": "food",
+    "value": 1.2,
+    "stack": 20,
+    "desc": "沾满可可粉的脏脏包，能换两块玻璃。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -8
+        }
+      }
+    ],
+    "tags": [
+      "snack",
+      "junkyard"
+    ]
+  },
+  "rice_cracker": {
+    "name": "旺旺雪饼",
+    "kind": "food",
+    "value": 1.2,
+    "stack": 30,
+    "desc": "未开封的旺旺雪饼，酥脆香甜。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -6
+        }
+      }
+    ],
+    "tags": [
+      "snack"
+    ]
+  },
+  "instant_noodles": {
+    "name": "泡面",
+    "kind": "food",
+    "value": 2.0,
+    "stack": 50,
+    "desc": "公认的硬通货速食，泡一桶香气飘出八米远。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -10
+        }
+      }
+    ],
+    "tags": [
+      "basic_food",
+      "staple"
+    ]
+  },
+  "small_bread": {
+    "name": "小面包",
+    "kind": "food",
+    "value": 1.0,
+    "stack": 50,
+    "desc": "独立包装的松软小面包，方便随身携带和交易。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -6
+        }
+      }
+    ],
+    "tags": [
+      "basic_food"
+    ]
+  },
+  "caterpillar_bread": {
+    "name": "毛毛虫面包",
+    "kind": "food",
+    "value": 1.3,
+    "stack": 30,
+    "desc": "奶油夹心毛毛虫面包，副本终点前垫肚子刚好。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -8
+        }
+      }
+    ],
+    "tags": [
+      "basic_food"
+    ]
+  },
+  "spicy_konjac": {
+    "name": "麻酱素毛肚",
+    "kind": "food",
+    "value": 0.9,
+    "stack": 50,
+    "desc": "一小包香辣麻酱素毛肚，解馋小零食。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -4
+        }
+      }
+    ],
+    "tags": [
+      "snack"
+    ]
+  },
+  "honeysuckle_juice": {
+    "name": "金银花柚子汁",
+    "kind": "drink",
+    "value": 1.5,
+    "stack": 30,
+    "desc": "清凉败火的金银花柚子汁，喝一包能缓解疲劳与不适。",
+    "use": [
+      {
+        "stat": {
+          "health": 2,
+          "fatigue": -8
+        }
+      }
+    ],
+    "tags": [
+      "drink"
+    ]
+  },
+  "eight_treasure_porridge": {
+    "name": "八宝粥",
+    "kind": "food",
+    "value": 1.8,
+    "stack": 50,
+    "desc": "开盖即食的罐装八宝粥，甜糯补体力。",
+    "use": [
+      {
+        "stat": {
+          "health": 2,
+          "fatigue": -10
+        }
+      }
+    ],
+    "tags": [
+      "basic_food"
+    ]
+  },
+  "flour": {
+    "name": "面粉",
+    "kind": "food",
+    "value": 2.5,
+    "stack": 20,
+    "desc": "白银箱开出的优质面粉，交给厨师能做饺子和手擀面。",
+    "tags": [
+      "ingredient",
+      "cookable"
+    ]
+  },
+  "wuchang_rice": {
+    "name": "五常大米",
+    "kind": "food",
+    "value": 3.0,
+    "stack": 20,
+    "desc": "颗粒饱满的五常大米，蒸出来的米饭香气扑鼻。",
+    "tags": [
+      "ingredient",
+      "cookable"
+    ]
+  },
+  "white_sugar": {
+    "name": "白糖",
+    "kind": "food",
+    "value": 1.5,
+    "stack": 30,
+    "desc": "做糖醋里脊、樱桃肉不可或缺的调味白糖。",
+    "tags": [
+      "seasoning"
+    ]
+  },
+  "cooked_rice": {
+    "name": "大米饭",
+    "kind": "food",
+    "value": 1.5,
+    "stack": 20,
+    "desc": "热乎的白米饭，配炒菜绝佳。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -10
+        }
+      }
+    ],
+    "tags": [
+      "hot_food",
+      "staple"
+    ]
+  },
+  "honey_bbq_pork": {
+    "name": "蜜汁烤肉",
+    "kind": "food",
+    "value": 6.0,
+    "stack": 20,
+    "desc": "中华小当家手艺，300g 油润焦香的蜜汁烤肉，价值约 2 单位汽油。",
+    "use": [
+      {
+        "stat": {
+          "health": 4,
+          "fatigue": -15
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "cabbage": {
+    "name": "大白菜",
+    "kind": "food",
+    "value": 3.5,
+    "stack": 20,
+    "desc": "水灵灵的一颗新鲜大白菜，公路上稀缺的绿叶菜。",
+    "tags": [
+      "ingredient",
+      "cookable"
+    ]
+  },
+  "stir_fried_carrot": {
+    "name": "清炒胡萝卜",
+    "kind": "food",
+    "value": 2.5,
+    "stack": 20,
+    "desc": "中华小当家现炒的清炒胡萝卜，清爽爽口。",
+    "use": [
+      {
+        "stat": {
+          "health": 3,
+          "fatigue": -10
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "wild_boar_carcass": {
+    "name": "死去的野猪",
+    "kind": "food",
+    "value": 25.0,
+    "stack": 5,
+    "desc": "哇塞，这只猪猪足足有300斤呢，刚死哦，血还是热的呢，无毒可食用，可加工。",
+    "tags": [
+      "ingredient",
+      "meat"
+    ]
+  },
+  "chef_breakfast": {
+    "name": "中华营养早餐",
+    "kind": "food",
+    "value": 5.0,
+    "stack": 10,
+    "desc": "蔬菜瘦肉粥、火腿培根卷、南瓜芝士鸡蛋吐司配苹果切盘，丰盛极了。",
+    "use": [
+      {
+        "stat": {
+          "health": 5,
+          "fatigue": -18
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "chicken_wing_rice": {
+    "name": "鸡翅包饭",
+    "kind": "food",
+    "value": 4.0,
+    "stack": 20,
+    "desc": "外焦里嫩的去骨鸡翅塞满炒饭，中华小当家出品。",
+    "use": [
+      {
+        "stat": {
+          "health": 3,
+          "fatigue": -14
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "chicken_wonton": {
+    "name": "鸡汁小馄饨",
+    "kind": "food",
+    "value": 3.5,
+    "stack": 20,
+    "desc": "鲜香暖胃的鸡汁小馄饨，适合晚上吃。",
+    "use": [
+      {
+        "stat": {
+          "health": 4,
+          "fatigue": -12
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "shrimp_soup_dumplings": {
+    "name": "番茄虾滑汤配煎饺",
+    "kind": "food",
+    "value": 4.5,
+    "stack": 20,
+    "desc": "酸甜鲜美的番茄虾滑汤搭配酥脆煎饺，幸福感拉满。",
+    "use": [
+      {
+        "stat": {
+          "health": 4,
+          "fatigue": -15
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "sushi_platter": {
+    "name": "芥末寿司拼盘",
+    "kind": "food",
+    "value": 4.0,
+    "stack": 20,
+    "desc": "中华小当家现卷的寿司，蘸一点芥末提神醒脑。",
+    "use": [
+      {
+        "stat": {
+          "health": 3,
+          "fatigue": -14
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish"
+    ]
+  },
+  "rice_balls": {
+    "name": "招牌大饭团",
+    "kind": "food",
+    "value": 3.0,
+    "stack": 20,
+    "desc": "拳头大小的扎扎实实饭团，裹满肉松、火腿、酱肉和碎黄瓜。",
+    "use": [
+      {
+        "stat": {
+          "health": 3,
+          "fatigue": -14
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish"
+    ]
+  },
+  "pork_feast_dish": {
+    "name": "野猪肉硬菜",
+    "kind": "food",
+    "value": 5.5,
+    "stack": 50,
+    "desc": "猪肉白菜炖粉条、脆皮五花、糖醋里脊、樱桃肉等 500g 装硬菜，每口都是幸福。",
+    "use": [
+      {
+        "stat": {
+          "health": 5,
+          "fatigue": -18
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "pork_dumplings": {
+    "name": "猪肉白菜饺子",
+    "kind": "food",
+    "value": 3.0,
+    "stack": 50,
+    "desc": "中华小当家包好的猪肉白菜馅饺子，下锅一煮就能吃。",
+    "use": [
+      {
+        "stat": {
+          "health": 3,
+          "fatigue": -12
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "staple"
+    ]
+  },
+  "egg_noodle_soup": {
+    "name": "鸡蛋面汤",
+    "kind": "food",
+    "value": 3.0,
+    "stack": 20,
+    "desc": "热气腾腾的一碗鸡蛋面汤，夜里喝下去浑身舒坦。",
+    "use": [
+      {
+        "stat": {
+          "health": 3,
+          "fatigue": -12
+        }
+      }
+    ],
+    "tags": [
+      "cooked_dish",
+      "hot_food"
+    ]
+  },
+  "kfc_bucket": {
+    "name": "肯德基全家桶",
+    "kind": "food",
+    "value": 8.0,
+    "stack": 20,
+    "desc": "含香辣鸡腿堡、薯条、吮指原味鸡、烤翅、蛋挞和可乐，在交易大厅能换一堆稀有材料。",
+    "use": [
+      {
+        "stat": {
+          "health": 4,
+          "fatigue": -20
+        }
+      }
+    ],
+    "tags": [
+      "fast_food",
+      "luxury"
+    ]
+  },
+  "wagyu_pizza": {
+    "name": "和牛超级至尊披萨",
+    "kind": "food",
+    "value": 10.0,
+    "stack": 20,
+    "desc": "600g 装 6 小块，芝士拉丝、和牛厚实，100g 就能秒换钢筋或电池。",
+    "use": [
+      {
+        "stat": {
+          "health": 5,
+          "fatigue": -22
+        }
+      }
+    ],
+    "tags": [
+      "fast_food",
+      "luxury"
+    ]
+  },
+  "rose_tea": {
+    "name": "玫瑰花茶",
+    "kind": "drink",
+    "value": 6.0,
+    "stack": 50,
+    "desc": "白粉双尾狐赠送的花茶，清香怡人，每喝一杯健康值+2。",
+    "use": [
+      {
+        "stat": {
+          "health": 2,
+          "fatigue": -6
+        }
+      }
+    ],
+    "tags": [
+      "drink",
+      "buff"
+    ]
+  },
+  "healthy_sandwich": {
+    "name": "健康三明治",
+    "kind": "food",
+    "value": 15.0,
+    "stack": 20,
+    "desc": "怪物商店老板白色双尾狐亲手做的三明治：食用后体质加一！营养均衡，绝无便秘苦恼。",
+    "use": [
+      {
+        "stat": {
+          "con": 1,
+          "health": 3,
+          "fatigue": -12
+        }
+      }
+    ],
+    "tags": [
+      "buff",
+      "cooked_dish"
+    ]
+  },
+  "fine_biscuits": {
+    "name": "精致小盘饼干",
+    "kind": "food",
+    "value": 4.0,
+    "stack": 20,
+    "desc": "白粉双尾狐赠送的手工曲奇，吃一个健康值+1。",
+    "use": [
+      {
+        "stat": {
+          "health": 1,
+          "fatigue": -5
+        }
+      }
+    ],
+    "tags": [
+      "snack",
+      "buff"
+    ]
+  },
+  "monster_beef": {
+    "name": "蛮横野牛肉",
+    "kind": "food",
+    "value": 8.0,
+    "stack": 20,
+    "desc": "蛮横野牛肉500g：无毒，可以食用，味道好坏和厨师水平高低有关！厨艺不过关，别怪俺肉不好吃。",
+    "use": [
+      {
+        "stat": {
+          "str": 1,
+          "health": 2,
+          "fatigue": -10
+        }
+      }
+    ],
+    "tags": [
+      "ingredient",
+      "monster_meat"
+    ]
+  },
+  "seafood_pack": {
+    "name": "海鲜十八件套",
+    "kind": "food",
+    "value": 12.0,
+    "stack": 10,
+    "desc": "浪里老白龙珍藏的丰盛海鲜大礼包，厨师见了眼睛发亮。",
+    "tags": [
+      "ingredient",
+      "luxury"
+    ]
+  },
+  "green_onion": {
+    "name": "大葱",
+    "kind": "food",
+    "value": 1.0,
+    "stack": 20,
+    "desc": "一把新鲜水灵的大葱，炒菜爆香必备。",
+    "tags": [
+      "seasoning",
+      "ingredient"
+    ]
+  },
+  "erguotou": {
+    "name": "二锅头",
+    "kind": "drink",
+    "value": 6.0,
+    "stack": 10,
+    "desc": "烈性白酒，排行榜奖励，爱酒人士见了走不动道。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -10,
+          "health": -1
+        }
+      }
+    ],
+    "tags": [
+      "alcohol",
+      "luxury"
+    ]
+  },
+  "hotpot_full_set": {
+    "name": "全套火锅菜品带锅带电磁炉",
+    "kind": "food",
+    "value": 25.0,
+    "stack": 5,
+    "desc": "新手保护期榜一奖励，天冷时在车里涮火锅简直神仙日子。",
+    "use": [
+      {
+        "stat": {
+          "health": 8,
+          "fatigue": -25
+        }
+      }
+    ],
+    "tags": [
+      "luxury",
+      "hot_food"
+    ]
+  },
+  "daily_seasoning_pack": {
+    "name": "柴米油盐酱醋茶生活套餐",
+    "kind": "misc",
+    "value": 10.0,
+    "stack": 10,
+    "desc": "柴米油盐酱醋茶一应俱全的生活大礼包。",
+    "tags": [
+      "seasoning"
+    ]
+  },
+  "gasoline": {
+    "name": "汽油",
+    "kind": "fuel",
+    "value": 5.0,
+    "stack": 99,
+    "desc": "1 单位汽油可跑约 110 公里，油车玩家梦寐以求的硬通货。",
+    "tags": [
+      "fuel"
+    ]
+  },
+  "battery": {
+    "name": "电池",
+    "kind": "fuel",
+    "value": 2.0,
+    "stack": 99,
+    "desc": "电动载具能源，1 块电池可跑约 50 公里，三级垃圾车每次需消耗 8 块。",
+    "tags": [
+      "fuel",
+      "electric"
+    ]
+  },
+  "boost_pack_low": {
+    "name": "初级加油包",
+    "kind": "fuel",
+    "value": 8.0,
+    "stack": 99,
+    "desc": "初级加油包：可将速度调整为100公里每小时，期间自动驾驶且带保护罩。",
+    "tags": [
+      "boost_pack"
+    ],
+    "use": [
+      {
+        "boost": 100,
+        "hours": 1
+      }
+    ]
+  },
+  "boost_pack_mid": {
+    "name": "中级加油包",
+    "kind": "fuel",
+    "value": 16.0,
+    "stack": 99,
+    "desc": "中级加油包：可将速度调整为200公里每小时，期间自动驾驶且带保护罩。",
+    "tags": [
+      "boost_pack"
+    ],
+    "use": [
+      {
+        "boost": 200,
+        "hours": 1
+      }
+    ]
+  },
+  "boost_pack_high_1h": {
+    "name": "高级加油包(1小时)",
+    "kind": "fuel",
+    "value": 25.0,
+    "stack": 99,
+    "desc": "高级加油包：可将速度调整为500公里每小时，持续1小时，不耗油电，带保护罩。",
+    "tags": [
+      "boost_pack"
+    ],
+    "use": [
+      {
+        "boost": 500,
+        "hours": 1
+      }
+    ]
+  },
+  "boost_pack_high_5h": {
+    "name": "高级加油包(5小时)",
+    "kind": "fuel",
+    "value": 50.0,
+    "stack": 99,
+    "desc": "高级加油包：500公里/小时自动驾驶5小时，冲榜神物，期间不可下车捡箱。",
+    "tags": [
+      "boost_pack"
+    ],
+    "use": [
+      {
+        "boost": 500,
+        "hours": 5
+      }
+    ]
+  },
+  "boost_pack_high_10h": {
+    "name": "高级加油包(10小时)",
+    "kind": "fuel",
+    "value": 80.0,
+    "stack": 99,
+    "desc": "高级加油包：500公里/小时自动驾驶10小时，留着月冲榜用再合适不过。",
+    "tags": [
+      "boost_pack"
+    ],
+    "use": [
+      {
+        "boost": 500,
+        "hours": 10
+      }
+    ]
+  },
+  "iron_block": {
+    "name": "铁块",
+    "kind": "material",
+    "value": 1.0,
+    "stack": 99,
+    "desc": "载具升级与武器强化最常用的基础金属材料。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.3,
+    "scrap_note": "成色不错的再生铁块。"
+  },
+  "iron_sheet": {
+    "name": "铁片",
+    "kind": "material",
+    "value": 1.0,
+    "stack": 99,
+    "desc": "薄铁片，修理与载具升级常用材料。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.25,
+    "scrap_note": "普通废铁片，按斤称重回收。"
+  },
+  "metal": {
+    "name": "金属",
+    "kind": "material",
+    "value": 1.8,
+    "stack": 99,
+    "desc": "高纯度通用金属块，用于高阶制作与强化。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.6,
+    "scrap_note": "高纯度金属锭，废品站很受欢迎。"
+  },
+  "silver_block": {
+    "name": "银块",
+    "kind": "material",
+    "value": 6.0,
+    "stack": 99,
+    "desc": "分解白银物资箱获得的珍贵银块，适合高阶武器升级。",
+    "tags": [
+      "upgrade_mat",
+      "rare"
+    ]
+  },
+  "rebar": {
+    "name": "钢筋",
+    "kind": "material",
+    "value": 4.0,
+    "stack": 99,
+    "desc": "粗壮结实的建筑钢筋，三级载具升级的紧缺材料。",
+    "tags": [
+      "upgrade_mat",
+      "rare",
+      "scrap"
+    ],
+    "scrap_price": 1.0,
+    "scrap_note": "结实的建筑钢筋，回收价颇高。"
+  },
+  "nail": {
+    "name": "铁钉",
+    "kind": "material",
+    "value": 0.2,
+    "stack": 999,
+    "desc": "马路和木箱里常见的铁钉，升级载具和制作台常需成把消耗。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.05,
+    "scrap_note": "零碎铁钉，积少成多也能换钱。"
+  },
+  "screw": {
+    "name": "螺丝钉",
+    "kind": "material",
+    "value": 0.3,
+    "stack": 999,
+    "desc": "紧固机械部件的螺丝钉，载具改装必备。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.08,
+    "scrap_note": "二手螺丝钉，螺纹完好。"
+  },
+  "iron_wire": {
+    "name": "铁丝",
+    "kind": "material",
+    "value": 0.5,
+    "stack": 99,
+    "desc": "柔韧铁丝，修复电器和捆绑物件的好帮手。",
+    "tags": [
+      "repair_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.12,
+    "scrap_note": "卷曲铁丝，勉强算废金属。"
+  },
+  "electric_wire": {
+    "name": "电线",
+    "kind": "material",
+    "value": 3.0,
+    "stack": 99,
+    "desc": "铜芯绝缘电线，修复太阳能小电箱的关键材料。",
+    "tags": [
+      "repair_mat",
+      "electric"
+    ]
+  },
+  "wood_block": {
+    "name": "木块",
+    "kind": "material",
+    "value": 0.6,
+    "stack": 99,
+    "desc": "开箱或分解木箱得到的木块，百搭基础建材。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.15,
+    "scrap_note": "干燥废木料。"
+  },
+  "stone": {
+    "name": "石材",
+    "kind": "material",
+    "value": 0.8,
+    "stack": 99,
+    "desc": "结实的石材，搭建灶台或建筑需要用到。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.15,
+    "scrap_note": "建筑碎石材。"
+  },
+  "glass": {
+    "name": "玻璃",
+    "kind": "material",
+    "value": 1.2,
+    "stack": 99,
+    "desc": "透明平板玻璃，载具升级挡风玻璃与车窗的必备材料。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.3,
+    "scrap_note": "无裂纹平板玻璃，可回收利用。"
+  },
+  "rubber": {
+    "name": "橡胶",
+    "kind": "material",
+    "value": 1.5,
+    "stack": 99,
+    "desc": "耐磨橡胶，轮胎、绝缘修复和载具升级都离不开它。",
+    "tags": [
+      "upgrade_mat",
+      "repair_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.4,
+    "scrap_note": "工业废橡胶，弹性尚存。"
+  },
+  "plastic": {
+    "name": "塑料",
+    "kind": "material",
+    "value": 1.0,
+    "stack": 99,
+    "desc": "轻便工业塑料，二级载具车篷和零件常用材料。",
+    "tags": [
+      "upgrade_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.25,
+    "scrap_note": "可回收硬质塑料。"
+  },
+  "leather": {
+    "name": "皮革",
+    "kind": "material",
+    "value": 2.0,
+    "stack": 99,
+    "desc": "柔韧皮革，制作防具、坐垫和握把的材料。",
+    "tags": [
+      "craft_mat"
+    ]
+  },
+  "cloth": {
+    "name": "布料",
+    "kind": "material",
+    "value": 1.5,
+    "stack": 99,
+    "desc": "制作棉衣、卫生巾等贴身衣物的基础布料。",
+    "tags": [
+      "craft_mat"
+    ]
+  },
+  "green_cloth": {
+    "name": "绿色布料",
+    "kind": "material",
+    "value": 2.5,
+    "stack": 99,
+    "desc": "鲜艳的绿色布料，与绿毛搭配会触发神秘的保暖配方。",
+    "tags": [
+      "craft_mat",
+      "special"
+    ]
+  },
+  "cotton": {
+    "name": "棉花",
+    "kind": "material",
+    "value": 2.0,
+    "stack": 99,
+    "desc": "蓬松保暖的棉花，降温前夕炙手可热，也是制作卫生巾的原料。",
+    "tags": [
+      "craft_mat",
+      "warm"
+    ]
+  },
+  "duck_feather": {
+    "name": "鸭毛",
+    "kind": "material",
+    "value": 1.2,
+    "stack": 99,
+    "desc": "轻盈保暖的鸭毛，适合填充羽绒衣物或被褥。",
+    "tags": [
+      "craft_mat",
+      "warm"
+    ]
+  },
+  "yarn": {
+    "name": "毛线",
+    "kind": "material",
+    "value": 1.5,
+    "stack": 99,
+    "desc": "粗毛线团，可以织毛衣、围巾和帽子。",
+    "tags": [
+      "craft_mat",
+      "warm"
+    ]
+  },
+  "green_fur": {
+    "name": "绿毛",
+    "kind": "material",
+    "value": 0.1,
+    "stack": 999,
+    "desc": "绿毛怪掉落的毛发，多数人以为没用，实则与绿色布料合成极寒自发热套装。",
+    "tags": [
+      "craft_mat",
+      "special",
+      "warm"
+    ]
+  },
+  "black_tape": {
+    "name": "防水黑胶带",
+    "kind": "material",
+    "value": 1.0,
+    "stack": 50,
+    "desc": "黏性极强的防水绝缘黑胶带，应急修补利器。",
+    "tags": [
+      "repair_mat",
+      "scrap"
+    ],
+    "scrap_price": 0.2,
+    "scrap_note": "半卷防水黑胶带。"
+  },
+  "nylon_rope": {
+    "name": "尼龙绳",
+    "kind": "material",
+    "value": 2.0,
+    "stack": 20,
+    "desc": "垃圾站捡到的超级结实耐用尼龙绳，能把制作台牢牢绑在车尾。",
+    "tags": [
+      "tool_mat"
+    ]
+  },
+  "ev_headlight": {
+    "name": "电动车车灯",
+    "kind": "material",
+    "value": 5.0,
+    "stack": 10,
+    "desc": "明亮的电动车专用车灯，升级二级载具的必要配件。",
+    "tags": [
+      "upgrade_mat",
+      "vehicle_part",
+      "scrap"
+    ],
+    "scrap_price": 1.2,
+    "scrap_note": "二手电动车灯，灯丝完好。"
+  },
+  "ecu_component": {
+    "name": "电控系统电子原件",
+    "kind": "material",
+    "value": 30.0,
+    "stack": 10,
+    "desc": "极其稀有的核心电子元件，升级三级电动载具的必备部件。",
+    "tags": [
+      "upgrade_mat",
+      "rare",
+      "electric"
+    ]
+  },
+  "wood_box": {
+    "name": "木箱",
+    "kind": "misc",
+    "value": 1.5,
+    "stack": 20,
+    "desc": "未分解的空木箱，占 1 格背包，在制作台可分解为木块。",
+    "tags": [
+      "decomposable",
+      "scrap"
+    ],
+    "scrap_price": 0.2,
+    "scrap_note": "完整木箱，木质尚可，可按废木回收。"
+  },
+  "silver_box": {
+    "name": "白银物资箱",
+    "kind": "misc",
+    "value": 12.0,
+    "stack": 10,
+    "desc": "开完物资的结实白银箱，可当储物箱，也可在制作台分解出银块。",
+    "tags": [
+      "decomposable",
+      "scrap"
+    ],
+    "scrap_price": 2.5,
+    "scrap_note": "高强度合金银箱外壳，磨损轻微，回收价不错！"
+  },
+  "machete": {
+    "name": "开山刀",
+    "kind": "weapon",
+    "value": 8.0,
+    "stack": 1,
+    "desc": "沉手锋利的开山长刀，挑箱、劈砍怪物都极为顺手。",
+    "tags": [
+      "weapon",
+      "melee"
+    ]
+  },
+  "poison_dagger": {
+    "name": "毒匕首",
+    "kind": "weapon",
+    "value": 12.0,
+    "stack": 1,
+    "desc": "被剧毒浸泡过的匕首，划破小伤口即可致死，112小时后毒性褪去变普通匕首。",
+    "tags": [
+      "weapon",
+      "melee",
+      "poison"
+    ]
+  },
+  "dagger": {
+    "name": "普通匕首",
+    "kind": "weapon",
+    "value": 5.0,
+    "stack": 1,
+    "desc": "毒性已经褪尽的轻便匕首，近身防身或用来交易都不错。",
+    "tags": [
+      "weapon",
+      "melee"
+    ]
+  },
+  "pink_chainsaw": {
+    "name": "粉红电锯",
+    "kind": "weapon",
+    "value": 45.0,
+    "stack": 1,
+    "desc": "怪物商店 2 求生币购入，粉红与玫红相间，威力惊人但极沉。",
+    "tags": [
+      "weapon",
+      "melee",
+      "heavy"
+    ]
+  },
+  "monkey_staff": {
+    "name": "猴子的长棍",
+    "kind": "weapon",
+    "value": 30.0,
+    "stack": 1,
+    "desc": "猴子的长棍：欧皇用，棍棍皆是暴击，皆能触发对方的眩晕效果，但如果你运气贼差，哼哼，我劝你放手吧。",
+    "tags": [
+      "weapon",
+      "melee",
+      "stun"
+    ]
+  },
+  "anesthetic_ring": {
+    "name": "麻醉针戒指",
+    "kind": "tool",
+    "value": 18.0,
+    "stack": 1,
+    "desc": "戴在食指上的防身暗器戒指，按压侧面按钮可发射麻醉针定身敌人（战术副具，非主手武器）。",
+    "tags": [
+      "tactical",
+      "ranged",
+      "control"
+    ]
+  },
+  "smoke_bomb": {
+    "name": "烟雾弹",
+    "kind": "tool",
+    "value": 5.0,
+    "stack": 20,
+    "desc": "瞬间放出浓烟遮蔽视线，脱身或隐藏身份的绝佳道具。",
+    "tags": [
+      "tactical"
+    ]
+  },
+  "gas_bomb": {
+    "name": "毒气弹",
+    "kind": "tool",
+    "value": 10.0,
+    "stack": 10,
+    "desc": "砸中后三秒内令人倒地抽搐的强效毒气弹。",
+    "tags": [
+      "tactical",
+      "poison"
+    ]
+  },
+  "fever_medicine": {
+    "name": "退烧药",
+    "kind": "medicine",
+    "value": 15.0,
+    "stack": 20,
+    "desc": "在公路上能救命的稀缺药品，高烧玩家愿倾家荡产换取。",
+    "use": [
+      {
+        "stat": {
+          "health": 15
+        }
+      }
+    ],
+    "tags": [
+      "medicine",
+      "rare"
+    ]
+  },
+  "anti_fatigue_liquid": {
+    "name": "抗疲劳口服液",
+    "kind": "medicine",
+    "value": 4.0,
+    "stack": 30,
+    "desc": "喝一支立刻减轻 20 点疲劳值，仿佛肩上卸下水泥袋。",
+    "use": [
+      {
+        "stat": {
+          "fatigue": -20
+        }
+      }
+    ],
+    "tags": [
+      "medicine"
+    ]
+  },
+  "antidote_pill": {
+    "name": "解毒丸",
+    "kind": "medicine",
+    "value": 18.0,
+    "stack": 20,
+    "desc": "强效解毒丹药，服下 30 秒即可清除怪物毒素，救命神药。",
+    "use": [
+      {
+        "stat": {
+          "health": 20
+        }
+      }
+    ],
+    "tags": [
+      "medicine",
+      "rare"
+    ]
+  },
+  "anti_inflammatory": {
+    "name": "消炎药",
+    "kind": "medicine",
+    "value": 12.0,
+    "stack": 20,
+    "desc": "被怪物抓伤感染时阻止健康值持续下降的关键药物。",
+    "use": [
+      {
+        "stat": {
+          "health": 15
+        }
+      }
+    ],
+    "tags": [
+      "medicine"
+    ]
+  },
+  "cold_medicine": {
+    "name": "感冒药",
+    "kind": "medicine",
+    "value": 6.0,
+    "stack": 20,
+    "desc": "应对受凉感冒的基础常备药。",
+    "use": [
+      {
+        "stat": {
+          "health": 8
+        }
+      }
+    ],
+    "tags": [
+      "medicine"
+    ]
+  },
+  "cough_medicine": {
+    "name": "止咳药",
+    "kind": "medicine",
+    "value": 5.0,
+    "stack": 20,
+    "desc": "缓解咳嗽与呼吸道不适。",
+    "use": [
+      {
+        "stat": {
+          "health": 6
+        }
+      }
+    ],
+    "tags": [
+      "medicine"
+    ]
+  },
+  "bandage": {
+    "name": "止血绷带",
+    "kind": "medicine",
+    "value": 4.0,
+    "stack": 30,
+    "desc": "迅速止血包扎外伤，回复健康值。",
+    "use": [
+      {
+        "stat": {
+          "health": 10
+        }
+      }
+    ],
+    "tags": [
+      "medicine"
+    ]
+  },
+  "bruise_oil": {
+    "name": "跌打损伤油",
+    "kind": "medicine",
+    "value": 5.0,
+    "stack": 20,
+    "desc": "活血化瘀，缓解撞击和扭伤带来的酸痛。",
+    "use": [
+      {
+        "stat": {
+          "health": 8,
+          "fatigue": -5
+        }
+      }
+    ],
+    "tags": [
+      "medicine"
+    ]
+  },
+  "miracle_heal_pill": {
+    "name": "瞬间痊愈神奇无敌小药丸",
+    "kind": "medicine",
+    "value": 40.0,
+    "stack": 10,
+    "desc": "综合超级大药箱里的压箱底神药，一口下去满血复活。",
+    "use": [
+      {
+        "stat": {
+          "health": 100,
+          "fatigue": -50
+        }
+      }
+    ],
+    "tags": [
+      "medicine",
+      "legendary"
+    ]
+  },
+  "super_medkit": {
+    "name": "综合超级大药箱",
+    "kind": "medicine",
+    "value": 60.0,
+    "stack": 5,
+    "desc": "怪物商店出品，内含退烧药、解毒丸、消炎药、止血绷带及瞬间痊愈小药丸等全套药品。",
+    "tags": [
+      "medicine",
+      "bundle"
+    ],
+    "use": [
+      {
+        "stat": {
+          "health": 30,
+          "fatigue": -15
+        }
+      },
+      {
+        "give": {
+          "fever_medicine": 5,
+          "cold_medicine": 5,
+          "bandage": 5,
+          "antidote_pill": 5,
+          "cough_medicine": 5,
+          "anti_inflammatory": 5,
+          "bruise_oil": 5,
+          "miracle_heal_pill": 3
+        }
+      },
+      {
+        "sys": "【打开综合超级大药箱，获得全套急救药品与瞬间痊愈小药丸×3！】"
+      }
+    ]
+  },
+  "tri_color_pills": {
+    "name": "三色属性药丸",
+    "kind": "medicine",
+    "value": 50.0,
+    "stack": 5,
+    "desc": "全区首个升级二级载具奖励，红蓝绿三颗小药丸，体质、力量、敏捷各+2。",
+    "use": [
+      {
+        "stat": {
+          "str": 2,
+          "con": 2,
+          "agi": 2
+        }
+      }
+    ],
+    "tags": [
+      "buff",
+      "legendary"
+    ]
+  },
+  "heart_of_strong": {
+    "name": "强者之心",
+    "kind": "medicine",
+    "value": 100.0,
+    "stack": 5,
+    "desc": "强者之心：喝下后体质、力量、敏捷三维属性各增加5点！苦到五官皱起。",
+    "use": [
+      {
+        "stat": {
+          "str": 5,
+          "con": 5,
+          "agi": 5
+        }
+      }
+    ],
+    "tags": [
+      "buff",
+      "legendary"
+    ]
+  },
+  "strength_pill": {
+    "name": "大力丸",
+    "kind": "medicine",
+    "value": 40.0,
+    "stack": 5,
+    "desc": "排行榜第一名奖励，服用后永久提升力量。",
+    "use": [
+      {
+        "stat": {
+          "str": 3
+        }
+      }
+    ],
+    "tags": [
+      "buff",
+      "rare"
+    ]
+  },
+  "vehicle_card_shard": {
+    "name": "载具升级卡碎片",
+    "kind": "card",
+    "value": 4.0,
+    "stack": 99,
+    "desc": "集齐对应数量可合成完整的载具升级卡（二级需6片）。",
+    "tags": [
+      "upgrade_card"
+    ]
+  },
+  "vehicle_upgrade_card_lv2": {
+    "name": "二级载具升级卡",
+    "kind": "card",
+    "value": 25.0,
+    "stack": 5,
+    "desc": "由6块碎片合成，凑齐材料后可将载具升级至二级。",
+    "tags": [
+      "upgrade_card"
+    ]
+  },
+  "vehicle_upgrade_card_lv3": {
+    "name": "三级载具升级卡",
+    "kind": "card",
+    "value": 50.0,
+    "stack": 5,
+    "desc": "怪物商店 2 求生币购入，开启三级载具进化之路，可选择职业方向。",
+    "tags": [
+      "upgrade_card",
+      "rare"
+    ]
+  },
+  "motor_expand_card": {
+    "name": "电机扩容卡",
+    "kind": "card",
+    "value": 15.0,
+    "stack": 5,
+    "desc": "与电动载具融合后，可同时安放 4 块电池，大幅提升续航。",
+    "tags": [
+      "vehicle_upgrade"
+    ],
+    "use": [
+      {
+        "part": "batteries"
+      },
+      {
+        "toast": "已融合电机扩容卡：车载电池槽位扩展，续航大幅提升！"
+      }
+    ]
+  },
+  "bag_expand_card_mid": {
+    "name": "中级背包扩容卡",
+    "kind": "card",
+    "value": 60.0,
+    "stack": 5,
+    "desc": "华国88大区副本积分第一公告奖励，使用后背包扩容+100格。",
+    "tags": [
+      "bag_upgrade",
+      "rare"
+    ],
+    "use": [
+      {
+        "bag": 100
+      }
+    ]
+  },
+  "bag_stasis_slot": {
+    "name": "背包静止格",
+    "kind": "card",
+    "value": 20.0,
+    "stack": 20,
+    "desc": "与背包融合后获得静止格，放入其中的食物温度不变、永不腐败。",
+    "tags": [
+      "bag_upgrade",
+      "rare"
+    ],
+    "use": [
+      {
+        "bag": 1
+      },
+      {
+        "toast": "已融合 1 格背包静止格：放入食物恒温不腐败！"
+      }
+    ]
+  },
+  "repair_card_low": {
+    "name": "初级载具修复卡",
+    "kind": "card",
+    "value": 10.0,
+    "stack": 20,
+    "desc": "快速修复载具轻微损伤。",
+    "tags": [
+      "repair_card"
+    ]
+  },
+  "repair_card_mid": {
+    "name": "中级载具修复卡",
+    "kind": "card",
+    "value": 20.0,
+    "stack": 20,
+    "desc": "修复载具中度结构与零件损伤。",
+    "tags": [
+      "repair_card"
+    ]
+  },
+  "repair_card_high": {
+    "name": "高级载具修复卡",
+    "kind": "card",
+    "value": 40.0,
+    "stack": 20,
+    "desc": "将严重损毁的载具瞬间修复如新。",
+    "tags": [
+      "repair_card",
+      "rare"
+    ]
+  },
+  "shrink_capsule": {
+    "name": "载具收缩胶囊",
+    "kind": "card",
+    "value": 80.0,
+    "stack": 5,
+    "desc": "怪物商店 5 求生币购入，可将载具收纳进胶囊随身携带。",
+    "tags": [
+      "vehicle_special",
+      "rare"
+    ]
+  },
+  "any_station_card": {
+    "name": "任意站点选择卡",
+    "kind": "card",
+    "value": 45.0,
+    "stack": 10,
+    "desc": "全服公告奖励，下次经过服务区时可自选站点类型。",
+    "tags": [
+      "station",
+      "rare"
+    ]
+  },
+  "small_group_card": {
+    "name": "小型群主卡",
+    "kind": "card",
+    "value": 80.0,
+    "stack": 5,
+    "desc": "小型群主卡：使用后可建立一个9人小群，群主有权邀请、踢出、禁言，群员不得辱骂诋毁群主。",
+    "tags": [
+      "social",
+      "legendary"
+    ]
+  },
+  "fox_vip_card": {
+    "name": "狐狸家族至尊VIP卡",
+    "kind": "card",
+    "value": 100.0,
+    "stack": 1,
+    "desc": "狐狸家族的至尊VIP卡：旗下所有产业一律打8折，并自动赢得狐狸家族所有人的好感！",
+    "tags": [
+      "vip",
+      "legendary"
+    ]
+  },
+  "beauty_salon_invite": {
+    "name": "美容院邀请函",
+    "kind": "card",
+    "value": 20.0,
+    "stack": 5,
+    "desc": "一张神秘的粉色卡片，凭此邀请函可进入特殊站点美容院享受全身按摩与洗护。",
+    "tags": [
+      "station",
+      "invite"
+    ]
+  },
+  "scrap_worker_badge": {
+    "name": "废品回收工工作证",
+    "kind": "card",
+    "value": 100.0,
+    "stack": 1,
+    "desc": "职业凭证：免费进入垃圾站；可扫描估价并直接出售废品与死者载具换取求生币。",
+    "tags": [
+      "job",
+      "legendary"
+    ]
+  },
+  "sanitary_pad_bp": {
+    "name": "卫生巾图纸",
+    "kind": "blueprint",
+    "value": 10.0,
+    "stack": 5,
+    "desc": "制作台配方：棉花×1、布料×1、卫生纸×1 可制作一包（12片）卫生巾。",
+    "tags": [
+      "blueprint"
+    ]
+  },
+  "cotton_coat_bp": {
+    "name": "棉衣图纸",
+    "kind": "blueprint",
+    "value": 15.0,
+    "stack": 5,
+    "desc": "棉衣：棉花×2、布料×1；棉衣（带棉裤）：棉花×3、布料×1。自动按体型调整，颜色随布料。",
+    "tags": [
+      "blueprint",
+      "warm"
+    ]
+  },
+  "condenser_bp": {
+    "name": "全自动凝水器图纸",
+    "kind": "blueprint",
+    "value": 15.0,
+    "stack": 5,
+    "desc": "记录了全自动凝水器构造的工程图纸。",
+    "tags": [
+      "blueprint"
+    ]
+  },
+  "jade_heart": {
+    "name": "翡翠之心",
+    "kind": "misc",
+    "value": 999.0,
+    "stack": 1,
+    "desc": "上一轮副本第一名的奖励，已碎成玉渣，却赋予了戚许重生重来一次的机会。",
+    "tags": [
+      "story",
+      "legendary"
+    ]
+  },
+  "space_stone_basic": {
+    "name": "黑色初级空间石",
+    "kind": "tool",
+    "value": 15.0,
+    "stack": 10,
+    "desc": "看似不起眼的黑石头，融入背包后可立即扩容 +10 格。",
+    "tags": [
+      "bag_upgrade",
+      "rare"
+    ],
+    "use": [
+      {
+        "bag": 10
+      }
+    ]
+  },
+  "magic_wand": {
+    "name": "淡粉色魔法棒",
+    "kind": "tool",
+    "value": 12.0,
+    "stack": 1,
+    "desc": "乌漆嘛黑，让你变美！电车专用隐藏道具，念咒语可让载具变粉、自动清洁、调温并翻新制作台。",
+    "tags": [
+      "special",
+      "vehicle_cosmetic"
+    ],
+    "keep": true,
+    "use": [
+      {
+        "me": "啦啦哈呜呜，嘎巴嘎巴，变身！"
+      },
+      {
+        "look": "pink",
+        "fx": true
+      },
+      {
+        "toast": "小车车变美并完成自动清洁！"
+      }
+    ]
+  },
+  "cooking_pot": {
+    "name": "精致小煮锅",
+    "kind": "tool",
+    "value": 6.0,
+    "stack": 1,
+    "desc": "开局抢到的电热小煮锅，接上电车电源就能煮鸡蛋、下挂面。",
+    "tags": [
+      "cookware"
+    ]
+  },
+  "workbench": {
+    "name": "废旧的制作台",
+    "kind": "tool",
+    "value": 25.0,
+    "stack": 1,
+    "desc": "垃圾站捡来的制作台，绑在车尾即可制作与修理物品，升二级载具解锁分解功能。",
+    "tags": [
+      "vehicle_part",
+      "crafting"
+    ]
+  },
+  "solar_charger_broken": {
+    "name": "损坏的太阳能移动小电箱",
+    "kind": "tool",
+    "value": 10.0,
+    "stack": 1,
+    "desc": "需铁丝×8、电线×1、橡胶×2 在制作台修复，修好后白天日照即可为电车充电。",
+    "tags": [
+      "repairable",
+      "electric",
+      "scrap"
+    ],
+    "scrap_price": 2.0,
+    "scrap_note": "损坏的太阳能移动电箱，内部硅片值点钱。"
+  },
+  "solar_charger": {
+    "name": "全自动太阳能充电器",
+    "kind": "tool",
+    "value": 35.0,
+    "stack": 1,
+    "desc": "修复后的太阳能万能充电器，白天自动日照回电，也是三级电车升级的必要组件。",
+    "tags": [
+      "vehicle_part",
+      "electric",
+      "upgrade_mat"
+    ]
+  },
+  "condenser": {
+    "name": "初级全自动凝水器",
+    "kind": "tool",
+    "value": 25.0,
+    "stack": 1,
+    "desc": "初级全自动凝水器：每天可出饮用水500ml，生活用水1000ml。",
+    "tags": [
+      "vehicle_part",
+      "water"
+    ]
+  },
+  "fire_crystal": {
+    "name": "火系红色晶石",
+    "kind": "tool",
+    "value": 60.0,
+    "stack": 1,
+    "desc": "全服公告奖励，与载具融合后化作可控温暖气，常开可持续约 3 个月。",
+    "tags": [
+      "vehicle_part",
+      "warm",
+      "legendary"
+    ]
+  },
+  "auto_bathroom": {
+    "name": "全自动收缩浴室",
+    "kind": "tool",
+    "value": 60.0,
+    "stack": 1,
+    "desc": "可安置在车内任意角落，接入储水箱就能随时舒舒服服洗热水澡。",
+    "tags": [
+      "vehicle_part",
+      "comfort",
+      "legendary"
+    ]
+  },
+  "toilet": {
+    "name": "车载马桶",
+    "kind": "tool",
+    "value": 20.0,
+    "stack": 1,
+    "desc": "全服公告奖励的卫生设施，让车内生活终于有了体面。",
+    "tags": [
+      "vehicle_part",
+      "comfort"
+    ]
+  },
+  "substitute_doll": {
+    "name": "副本替死玩偶",
+    "kind": "tool",
+    "value": 100.0,
+    "stack": 5,
+    "desc": "全服公告奖励的保命奇物，关键时刻可在副本中替玩家承受一次致命危机。",
+    "tags": [
+      "dungeon",
+      "legendary"
+    ]
+  },
+  "yoga_mat": {
+    "name": "瑜伽垫",
+    "kind": "tool",
+    "value": 3.0,
+    "stack": 5,
+    "desc": "对折铺在三轮车车斗里，晚上睡觉总算不用直接硌铁板。",
+    "tags": [
+      "comfort"
+    ]
+  },
+  "folding_mattress": {
+    "name": "折叠床垫",
+    "kind": "tool",
+    "value": 12.0,
+    "stack": 5,
+    "desc": "1.2m×1.8m 单人床垫，一键折叠仅巴掌大小，铺开后小憩可大幅缓解疲劳（每日限生效 1 次）。",
+    "tags": [
+      "comfort",
+      "sleep"
+    ],
+    "keep": true,
+    "use": [
+      {
+        "if": "(day == 1 and not flag('mattress_d1')) or (day == 2 and not flag('mattress_d2')) or (day == 3 and not flag('mattress_d3')) or (day == 4 and not flag('mattress_d4')) or (day == 5 and not flag('mattress_d5')) or (day == 6 and not flag('mattress_d6')) or (day >= 7 and not flag('mattress_d7'))",
+        "then": [
+          {
+            "set": "mattress_d1",
+            "if": "day == 1"
+          },
+          {
+            "set": "mattress_d2",
+            "if": "day == 2"
+          },
+          {
+            "set": "mattress_d3",
+            "if": "day == 3"
+          },
+          {
+            "set": "mattress_d4",
+            "if": "day == 4"
+          },
+          {
+            "set": "mattress_d5",
+            "if": "day == 5"
+          },
+          {
+            "set": "mattress_d6",
+            "if": "day == 6"
+          },
+          {
+            "set": "mattress_d7",
+            "if": "day >= 7"
+          },
+          {
+            "stat": {
+              "fatigue": -15
+            }
+          },
+          {
+            "toast": "一键展开折叠床垫小憩片刻，疲劳大幅下降（今日已生效）。"
+          }
+        ],
+        "else": [
+          {
+            "toast": "今天已经在折叠床垫上小憩过了，明天再用吧。"
+          }
+        ]
+      }
+    ]
+  },
+  "wood_table": {
+    "name": "木桌",
+    "kind": "tool",
+    "value": 4.0,
+    "stack": 5,
+    "desc": "实用小木桌，放饭菜和杂物正合适。",
+    "tags": [
+      "comfort"
+    ]
+  },
+  "bedding_set": {
+    "name": "床上用品四件套",
+    "kind": "tool",
+    "value": 8.0,
+    "stack": 5,
+    "desc": "柔软干净的四件套，搭配折叠床垫一夜无梦。",
+    "tags": [
+      "comfort",
+      "sleep"
+    ]
+  },
+  "thick_quilt": {
+    "name": "大厚棉被",
+    "kind": "tool",
+    "value": 8.0,
+    "stack": 5,
+    "desc": "白银箱开出的厚实棉被，降温夜里盖着暖和极了。",
+    "tags": [
+      "comfort",
+      "warm"
+    ]
+  },
+  "toiletries_set": {
+    "name": "洗护套装",
+    "kind": "tool",
+    "value": 5.0,
+    "stack": 10,
+    "desc": "包含洗面奶、牙膏、牙刷和护手霜，公路上保持清爽的体面必需品。",
+    "tags": [
+      "hygiene"
+    ]
+  },
+  "toilet_paper": {
+    "name": "卫生纸",
+    "kind": "misc",
+    "value": 1.0,
+    "stack": 99,
+    "desc": "日用卫生纸，也是制作卫生巾的原料之一。",
+    "tags": [
+      "hygiene",
+      "craft_mat"
+    ]
+  },
+  "sanitary_pad": {
+    "name": "卫生巾",
+    "kind": "misc",
+    "value": 3.0,
+    "stack": 50,
+    "desc": "制作台自制，一包 12 片，干净安心。",
+    "tags": [
+      "hygiene"
+    ]
+  },
+  "towel": {
+    "name": "毛巾",
+    "kind": "misc",
+    "value": 1.0,
+    "stack": 20,
+    "desc": "普通棉毛巾，洗脸擦汗擦轮胎都能用。",
+    "tags": [
+      "hygiene",
+      "scrap"
+    ],
+    "scrap_price": 0.15,
+    "scrap_note": "旧棉毛巾，按废布料估价。"
+  },
+  "tableware": {
+    "name": "碗盘餐具",
+    "kind": "misc",
+    "value": 1.0,
+    "stack": 20,
+    "desc": "未拆封的碗和盘子，吃饭不再凑合。",
+    "tags": [
+      "cookware",
+      "scrap"
+    ],
+    "scrap_price": 0.2,
+    "scrap_note": "二手碗盘，无破损。"
+  },
+  "disposable_cup": {
+    "name": "一次性杯子",
+    "kind": "misc",
+    "value": 0.3,
+    "stack": 99,
+    "desc": "锅得缸回赠的一次性纸杯，喝水泡茶挺方便。",
+    "tags": [
+      "cookware",
+      "scrap"
+    ],
+    "scrap_price": 0.05,
+    "scrap_note": "废纸杯，聊胜于无。"
+  },
+  "cigarettes": {
+    "name": "半盒华子",
+    "kind": "misc",
+    "value": 5.0,
+    "stack": 20,
+    "desc": "碰上老烟民极能要价的稀缺嗜好品。",
+    "tags": [
+      "luxury"
+    ]
+  },
+  "lighter": {
+    "name": "打火机",
+    "kind": "tool",
+    "value": 2.0,
+    "stack": 20,
+    "desc": "随手点火的防风打火机，配合香烟或野外生火都实用。",
+    "tags": [
+      "tool"
+    ]
+  },
+  "sportswear": {
+    "name": "女士运动装",
+    "kind": "clothing",
+    "value": 5.0,
+    "stack": 10,
+    "desc": "灰白配玫红条纹的轻便运动套装，谁开出来就是谁的尺码。",
+    "tags": [
+      "outfit",
+      "sport"
+    ],
+    "outfit": "sport",
+    "keep": true,
+    "use": [
+      {
+        "outfit": "sport"
+      },
+      {
+        "toast": "换上了女士运动装（灰白配玫红条）。"
+      }
+    ]
+  },
+  "seasonal_clothes": {
+    "name": "成套衣物",
+    "kind": "clothing",
+    "value": 4.0,
+    "stack": 10,
+    "desc": "白银箱开出的春夏秋冬换洗衣物。",
+    "tags": [
+      "outfit"
+    ]
+  },
+  "sterile_underwear": {
+    "name": "无菌换洗内衣",
+    "kind": "clothing",
+    "value": 2.5,
+    "stack": 20,
+    "desc": "独立密封包装的无菌内衣，公路上难得的洁净保障。",
+    "tags": [
+      "hygiene"
+    ]
+  },
+  "bulletproof_vest": {
+    "name": "防弹衣",
+    "kind": "clothing",
+    "value": 20.0,
+    "stack": 5,
+    "desc": "白银箱开出的轻型防弹背心，穿上可提升防护力（体质+2），防冷枪与利器偷袭。",
+    "tags": [
+      "armor"
+    ],
+    "use": [
+      {
+        "stat": {
+          "con": 2
+        }
+      },
+      {
+        "toast": "穿上了轻型防弹衣，防护力提升（体质+2）！"
+      }
+    ]
+  },
+  "anti_fatigue_sunglasses": {
+    "name": "防疲劳墨镜",
+    "kind": "clothing",
+    "value": 15.0,
+    "stack": 5,
+    "desc": "防风护眼，戴上后刺眼强光变为柔光低饱和滤镜，长时间开车不易眼酸（每日限生效 1 次）。",
+    "tags": [
+      "accessory",
+      "anti_fatigue"
+    ],
+    "keep": true,
+    "use": [
+      {
+        "if": "(day == 1 and not flag('sunglasses_d1')) or (day == 2 and not flag('sunglasses_d2')) or (day == 3 and not flag('sunglasses_d3')) or (day == 4 and not flag('sunglasses_d4')) or (day == 5 and not flag('sunglasses_d5')) or (day == 6 and not flag('sunglasses_d6')) or (day >= 7 and not flag('sunglasses_d7'))",
+        "then": [
+          {
+            "set": "sunglasses_d1",
+            "if": "day == 1"
+          },
+          {
+            "set": "sunglasses_d2",
+            "if": "day == 2"
+          },
+          {
+            "set": "sunglasses_d3",
+            "if": "day == 3"
+          },
+          {
+            "set": "sunglasses_d4",
+            "if": "day == 4"
+          },
+          {
+            "set": "sunglasses_d5",
+            "if": "day == 5"
+          },
+          {
+            "set": "sunglasses_d6",
+            "if": "day == 6"
+          },
+          {
+            "set": "sunglasses_d7",
+            "if": "day >= 7"
+          },
+          {
+            "stat": {
+              "fatigue": -8
+            }
+          },
+          {
+            "toast": "戴上防疲劳墨镜，光线变得柔和护眼，疲劳减轻（今日已生效）。"
+          }
+        ],
+        "else": [
+          {
+            "toast": "今天已经戴过防疲劳墨镜护眼了，明天再生效。"
+          }
+        ]
+      }
+    ]
+  },
+  "rose_cotton_coat": {
+    "name": "玫红色棉服",
+    "kind": "clothing",
+    "value": 12.0,
+    "stack": 5,
+    "desc": "制作台按棉衣图纸缝制的鼓鼓囊囊玫红棉服，厚度扎实、保暖极佳。",
+    "tags": [
+      "outfit",
+      "warm",
+      "coat_rose"
+    ],
+    "outfit": "coat_rose",
+    "keep": true,
+    "use": [
+      {
+        "outfit": "coat_rose"
+      },
+      {
+        "toast": "换上了鼓鼓囊囊的玫红色棉服。"
+      }
+    ]
+  },
+  "green_set": {
+    "name": "绿色套装",
+    "kind": "clothing",
+    "value": 35.0,
+    "stack": 5,
+    "desc": "绿帽子、绿围巾、绿上衣、绿裤子、绿袄五件套，自带发热功能，零下四五十度也能走！",
+    "tags": [
+      "outfit",
+      "warm",
+      "green_set",
+      "special"
+    ],
+    "outfit": "green_set",
+    "keep": true,
+    "use": [
+      {
+        "outfit": "green_set"
+      },
+      {
+        "toast": "换上了自发热绿色套装！抵抗严寒神器！"
+      }
+    ]
+  },
+  "orange_tree_seed": {
+    "name": "袖珍橙子树种子",
+    "kind": "seed",
+    "value": 25.0,
+    "stack": 10,
+    "desc": "速度与激情副本小组第一奖励，种在迷你花盆里 10 天即可成熟结果。",
+    "tags": [
+      "seed",
+      "rare"
+    ]
+  },
+  "carrot_seed": {
+    "name": "胡萝卜种子",
+    "kind": "seed",
+    "value": 5.0,
+    "stack": 20,
+    "desc": "可以种出新鲜胡萝卜的蔬菜种子。",
+    "tags": [
+      "seed"
+    ]
+  },
+  "mini_flowerpot": {
+    "name": "迷你花盆",
+    "kind": "tool",
+    "value": 10.0,
+    "stack": 10,
+    "desc": "小巧精致的车载花盆，用绳子固定在车座内侧即可种植作物。",
+    "tags": [
+      "farming",
+      "vehicle_part"
+    ]
+  },
+  "plant_nutrient": {
+    "name": "植物营养液",
+    "kind": "misc",
+    "value": 2.0,
+    "stack": 99,
+    "desc": "促进袖珍果树与农作物快速生长的专用营养剂。",
+    "tags": [
+      "farming"
+    ]
+  }
+}

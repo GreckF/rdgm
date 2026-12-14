@@ -1,0 +1,266 @@
+{
+  "day": 7,
+  "title": "冲榜、三级垃圾车与排行榜第一",
+  "km_required": 70,
+  "start_time": "06:00",
+  "leaderboard": [
+    {"rank": 1, "name": "{nick}", "km": 5124, "score": 15.7},
+    {"rank": 2, "name": "AA游泳健身陈教练", "km": 896, "score": 2.1},
+    {"rank": 3, "name": "战狼009", "km": 736, "score": 1.9},
+    {"rank": 9, "name": "浪里老白龙", "km": 532, "score": 1.1},
+    {"rank": 50, "name": "中华小当家", "km": 410, "score": 0.9},
+    {"rank": 100, "name": "首席漂亮官", "km": 365, "score": 0.7}
+  ],
+  "scenes": {
+    "intro": [
+      {"narr": "一键折叠床垫塞进背包，今天是新手保护期的最后一天！"},
+      {"gift": {
+        "from": "zhonghua",
+        "items": {"shrimp_soup_dumplings": 1, "sushi_platter": 1},
+        "then": [
+          {"pm": "zhonghua", "t": "早饭番茄虾滑汤配脆皮煎饺，中午还给你整了芥末寿司！"}
+        ]
+      }},
+      {"quest": "d7_main"},
+      {"sys": "【第 7 天（新手保护期最后一天），今日规定行驶 70 公里，午夜 24:00 公布首期排行榜！】"},
+      {"drive": true}
+    ],
+    "d7_green_order": [
+      {"narr": "路过一处红绿灯，马路两侧窜出好几只绿毛怪。戚许猛地一拍脑门——差点忘了囤绿毛！"},
+      {"pm": "guodegang", "t": "帮我在大厅大量收绿毛！30根换一块压缩饼干，10根换一块玻璃，我发你一批物资。", "from_me": true},
+      {"pm": "guodegang", "t": "收到！我一定给你收最多的绿毛，用最少的资源！"},
+      {"mem": "guodegang", "k": "green_fur_done", "v": true}
+    ],
+    "station_gas_d7": [
+      {"say": "fox_purple", "t": "尊贵的VIP，柜台里的电池和单品加油包也都给您打8折，需要补货尽管挑！"}
+    ],
+    "station_monster_shop_d7": [
+      {"say": "fox_white", "t": "尊贵的客人，货架上的好货都给您备齐了，挑完咱们再聊~"}
+    ],
+    "d7_gas_station": [
+      {"drive": false},
+      {"time": "09:00"},
+      {"narr": "上午 9 点，前方红绿灯后出现一座灯火通明的【加油站】！柜台后坐着一只全身紫色的小狐狸店长。"},
+      {"say": "fox_purple", "t": "Hey，有什么要购买的吗？穷鬼勿扰哦。单品高级1小时加油包 8 求生币一个，概不赊账。"},
+      {"me": "不差钱，我要你们店的冲榜特惠高级加油包套组——1小时×2、5小时×1、10小时×1，全打包！"},
+      {"if": "coins >= 40", "then": [
+        {"say": "fox_purple", "t": "哎呀！尊贵的大客户！单买原价 48 求生币，送您狐狸家族至尊VIP卡打 8 折只需 38.4！"},
+        {"me": "给你 40 求生币，剩下的当小费。"},
+        {"stat": {"coins": -40}},
+        {"give": {"boost_pack_high_1h": 2, "boost_pack_high_5h": 1, "boost_pack_high_10h": 1, "fox_vip_card": 1}},
+        {"sys": "【狐狸家族的至尊VIP卡：旗下所有产业一律打8折，并自动赢得狐狸家族所有人的好感！】"},
+        {"favor": "fox_purple", "d": 29}
+      ], "else": [
+        {"say": "fox_purple", "t": "哟，手头求生币不太宽裕呀？看你诚心买，给你配个精简版：高级 5 小时加油包×1，收你 15 求生币，顺便办张狐狸家族VIP卡！"},
+        {"if": "coins >= 15", "then": [{"stat": {"coins": -15}}]},
+        {"give": {"boost_pack_high_5h": 1, "fox_vip_card": 1}},
+        {"sys": "【狐狸家族的至尊VIP卡：旗下所有产业一律打8折，并自动赢得狐狸家族所有人的好感！】"},
+        {"favor": "fox_purple", "d": 25}
+      ]},
+      {"set": "favor_unlocked"},
+      {"sys": "【恭喜玩家解锁怪物好感度系统！可在站点界面与光屏中查看各怪物店长及管理员的实时好感度。】"},
+      {"station": "gas"},
+      {"quest": "d7_main", "done": "gas"},
+      {"think": "距离天黑还有 12 小时，立刻启用一个【高级 5 小时加油包】——时速 500 公里自动驾驶，直接把榜一里程拉到断层！"},
+      {"if": "has('boost_pack_high_5h')", "then": [{"take": {"boost_pack_high_5h": 1}, "quiet": true}]},
+      {"boost": 500, "hours": 5},
+      {"narr": "三轮车周身亮起一层淡金色保护罩，以 500 公里每小时的恐怖速度在公路上疾驰！"},
+      {"drive": true}
+    ],
+    "d7_monster_shop": [
+      {"drive": false},
+      {"narr": "急刹车！前方红绿灯后是七天内遇到的第三个站点——【怪物商店】！门口迎出来的是一只毛色如雪、拖着白粉双尾的漂亮狐狸。"},
+      {"me": "你的尾巴真好看。"},
+      {"say": "fox_white", "t": "尊贵的客人您好，我就说今天早上听见喜鹊叫了，原来是您要大驾光临！"},
+      {"favor": "fox_white", "d": 10},
+      {"narr": "货架上摆着各式稀罕商品。戚许先在柜台前仔细浏览起来——"},
+      {"station": "monster_shop"},
+      {"if": "not has('vehicle_upgrade_card_lv3')", "then": [
+        {"narr": "前两件（全自动驾驶系统500币、全自动机械臂300币）暂时买不起，戚许索性把 3 到 10 号全部 8 件实用货一口气包圆——原价 12.2 币，凭至尊VIP卡 8 折实付 9.76 币，戚许直接拍出 10 求生币！"},
+        {"if": "coins >= 10", "then": [{"stat": {"coins": -10}}]},
+        {"give": {
+          "kfc_bucket": 10, "vehicle_upgrade_card_lv3": 1, "shrink_capsule": 1,
+          "cotton_coat_bp": 1, "super_medkit": 1, "wagyu_pizza": 10,
+          "bag_stasis_slot": 10
+        }},
+        {"weapon": "pink_chainsaw"}
+      ], "else": [
+        {"narr": "挑完心仪的货品，戚许又顺手给桃桃留了点小费。"},
+        {"if": "not has('kfc_bucket', 5)", "then": [{"give": {"kfc_bucket": 10}, "quiet": true}]},
+        {"if": "not has('wagyu_pizza', 5)", "then": [{"give": {"wagyu_pizza": 10}, "quiet": true}]},
+        {"if": "not has('cotton_coat_bp')", "then": [{"give": {"cotton_coat_bp": 1}, "quiet": true}]},
+        {"if": "not has('bag_stasis_slot')", "then": [{"give": {"bag_stasis_slot": 10}, "quiet": true}]},
+        {"if": "not has('pink_chainsaw')", "then": [{"weapon": "pink_chainsaw"}]}
+      ]},
+      {"give": {"antidote_pill": 5, "rose_tea": 10, "healthy_sandwich": 4, "fine_biscuits": 2}},
+      {"favor": "fox_white", "d": 25},
+      {"say": "fox_white", "t": "那真的……太感谢您了！这些解毒丸、玫瑰花茶、健康三明治和小饼干都是桃桃亲手备的，送您！"},
+      {"narr": "刚走出店门，一名开着二级军用越野车的男人横停在路中，见戚许大包小包提着稀罕货，竟伸手想硬抢，被喝止后恼羞成怒，不仅出言辱骂，还一脚踹在三轮车前轮上并举起撬棍恐吓，把白粉双尾狐气得低声咆哮！"},
+      {"say": "store_thug", "t": "臭婊子，狂什么？东西留下，不然连人带车给你砸了！"},
+      {"narr": "戚许眼神一冷，直接发动刚入手的粉红电锯迎面反击，两招便将嚣张的闹事男当场解决！"},
+      {"me": "他嘴贱我懒得搭理，但动手抢劫还惹你生气，我不愿意。"},
+      {"favor": "fox_white", "d": 20},
+      {"say": "fox_white", "t": "尊贵的客人，呜呜呜从来没人对桃桃这么好！桃桃祝您一路顺风！"},
+      {"narr": "处理完现场后，工作证扫描这辆磨损仅 5% 的军用越野车——回收立得 289 求生币！"},
+      {"stat": {"coins": 289}},
+      {"quest": "d7_main", "done": "shop"},
+      {"drive": true}
+    ],
+    "d7_lv3_prep": [
+      {"narr": "趁着赶路间隙，戚许把 10 个背包静止格融入背包（背包+10格），又拿刚买来的肯德基全家桶和至尊和牛披萨在交易大厅掀起一场抢购狂潮！"},
+      {"if": "has('bag_stasis_slot', 10)", "then": [{"take": {"bag_stasis_slot": 10}, "quiet": true}, {"bag": 10}]},
+      {"pm": "free_bird", "t": "汉堡薯条可乐太香了！1 桶肯德基换我 4 块电池，成交！"},
+      {"if": "has('kfc_bucket', 1)", "then": [{"take": {"kfc_bucket": 1}, "quiet": true}]},
+      {"pm": "mofa", "t": "大佬！两大桶肯德基加两份至尊和牛披萨，我把压箱底的【电控系统电子原件】直接发你！"},
+      {"pm": "mofa", "t": "顺便坦白一句，别看我网名叫退役魔法少男，其实我是个女生啦，当初起名纯属图个好玩，大佬以后别再叫我兄弟了哈哈！"},
+      {"think": "原来退役魔法少男是个姑娘，难怪开大卡车还这么爽快。"},
+      {"if": "has('kfc_bucket', 2)", "then": [{"take": {"kfc_bucket": 2}, "quiet": true}]},
+      {"if": "has('wagyu_pizza', 2)", "then": [{"take": {"wagyu_pizza": 2}, "quiet": true}]},
+      {"pm": "guodegang", "t": "218根绿毛全收齐啦！甜甜圈手里那12根太难缠我没要，直接给你投送礼物！"},
+      {"if": "has('kfc_bucket', 1)", "then": [{"take": {"kfc_bucket": 1}, "quiet": true}]},
+      {"if": "has('wagyu_pizza', 1)", "then": [{"take": {"wagyu_pizza": 1}, "quiet": true}]},
+      {"pm": "zhanlang009", "t": "1 桶肯德基换蛮横野牛肉500g，再送你一枚麻醉针戒指！还有【猴子的长棍】，2块载具升级碎片成交！"},
+      {"if": "has('kfc_bucket', 1)", "then": [{"take": {"kfc_bucket": 1}, "quiet": true}]},
+      {"if": "has('vehicle_card_shard', 2)", "then": [{"take": {"vehicle_card_shard": 2}, "quiet": true}]},
+      {"narr": "其余的肯德基全家桶和和牛披萨也很快在大厅被一抢而空，换回满兜钢筋、铁块、玻璃、电池、棉花和绿色布料！"},
+      {"if": "has('kfc_bucket', 4)", "then": [{"take": {"kfc_bucket": 4}, "quiet": true}]},
+      {"if": "has('wagyu_pizza', 5)", "then": [{"take": {"wagyu_pizza": 5}, "quiet": true}]},
+      {"give": {
+        "ecu_component": 1, "rebar": 8, "battery": 26, "iron_block": 20, "glass": 10,
+        "cotton": 15, "green_cloth": 24, "green_fur": 218,
+        "monster_beef": 1, "anesthetic_ring": 1
+      }},
+      {"weapon": "monkey_staff", "equip": false},
+      {"log": "mofa", "t": "第7天：用肯德基全家桶和和牛披萨换到电控系统电子原件，得知她是女生"},
+      {"log": "zhanlang009", "t": "第7天：用全家桶和2块碎片换到蛮横野牛肉、麻醉针戒指与猴子的长棍"},
+      {"log": "guodegang", "t": "第7天：收齐 218 根绿毛，回赠全家桶与和牛披萨"},
+      {"quest": "d7_main", "done": "km70"},
+      {"sys": "【检测到玩家戚许，三级载具升级条件已全部达成！】"}
+    ],
+    "d7_night": [
+      {"narr": "晚上 8 点 59 分，距离天黑只剩最后一分钟，最边缘车道上骤然刷出一只白银物资箱！"},
+      {"narr": "戚许飞扑抱起银箱冲回 8 米安全罩，身后一只全身黑长毛的巨型大眼怪咆哮着扑来！"},
+      {"battle": "big_eye", "first_strike": true, "then": [
+        {"narr": "戚许反手一刀逼退大眼怪跳进安全罩，银箱也稳稳落进圈内！"},
+        {"sys": "【恭喜获得布料×10、鸭毛×8、毛线×5、大厚棉被×2】"},
+        {"give": {"cloth": 10, "duck_feather": 8, "yarn": 5, "thick_quilt": 2}},
+        {"goto": "d7_craft_clothes"}
+      ], "lose": [
+        {"narr": "险之又险地滚进 8 米安全罩，怀里紧紧抱着白银箱！"},
+        {"give": {"cloth": 10, "duck_feather": 8, "yarn": 5, "thick_quilt": 2}},
+        {"goto": "d7_craft_clothes"}
+      ]}
+    ],
+    "d7_craft_clothes": [
+      {"narr": "趁着夜色，戚许在制作台耗费棉花与布料缝制了一套鼓鼓囊囊的【玫红色棉服】，又把 210 根绿毛和绿色布料一一摆上制作台——"},
+      {"if": "has('cotton', 2)", "then": [{"take": {"cotton": 2}, "quiet": true}]},
+      {"if": "has('cloth', 1)", "then": [{"take": {"cloth": 1}, "quiet": true}]},
+      {"if": "has('green_fur', 210)", "then": [{"take": {"green_fur": 210}, "quiet": true}]},
+      {"if": "has('green_cloth', 21)", "then": [{"take": {"green_cloth": 21}, "quiet": true}]},
+      {"sys": "【哇塞，你这人跟绿很有缘哦！抵抗严寒这么隐秘的正确答案都找到了？】"},
+      {"give": {"rose_cotton_coat": 1, "green_set": 7}},
+      {"outfit": "coat_rose"},
+      {"think": "绿帽子绿围巾绿袄绿裤子，自带发热，零下四五十度都不怕！接下来——升三级载具！"},
+      {"narr": "戚许将三级载具升级卡、电控系统电子原件、钢筋、铁块、玻璃与电池组一一投入升级槽——"},
+      {"if": "has('vehicle_upgrade_card_lv3', 1)", "then": [{"take": {"vehicle_upgrade_card_lv3": 1}, "quiet": true}]},
+      {"if": "has('ecu_component', 1)", "then": [{"take": {"ecu_component": 1}, "quiet": true}]},
+      {"if": "has('rebar', 8)", "then": [{"take": {"rebar": 8}, "quiet": true}]},
+      {"if": "has('iron_block', 20)", "then": [{"take": {"iron_block": 20}, "quiet": true}]},
+      {"if": "has('glass', 10)", "then": [{"take": {"glass": 10}, "quiet": true}]},
+      {"if": "has('battery', 20)", "then": [{"take": {"battery": 20}, "quiet": true}]},
+      {"sys": "【汽车载具即将升级成功，请问是否选择和玩家职业〖废品回收工〗同一发展方向？】"},
+      {"choice": [
+        {"t": "选择“是”——进化为职业专属【全新粉嫩垃圾车】（附带废品压缩格，背包+20）", "do": [
+          {"vehicle": "truck", "look": "pink", "fx": true},
+          {"bag": 20},
+          {"narr": "10 秒倒计时结束，一辆白、淡粉、玫红拼色的崭新电动垃圾车巍然矗立！3×2×2 米厚铁皮车斗、太阳能车顶、毛绒方向盘、内置废品压缩格一应俱全！"}
+        ]},
+        {"t": "选择“否”——升级为普通全包三级电动厢车（轻量化底盘，敏捷+2、疲劳-10）", "do": [
+          {"vehicle": "truck", "look": "pink", "fx": true},
+          {"set": "lv3_standard"},
+          {"stat": {"agi": 2, "fatigue": -10}},
+          {"narr": "10 秒倒计时结束，载具跳过职业特化，稳稳进化为全封闭三级电动厢车！整车更轻便灵活，驾驶省力，车顶与太阳能板融为一体，足以抵御严寒。"}
+        ]}
+      ]},
+      {"quest": "d7_main", "done": "lv3"},
+      {"sys": "【恭喜玩家{nick}成为全服第1个升级三级载具的玩家！是否选择全服公告以领取珍贵奖励？】"},
+      {"choice": [
+        {"t": "选择全服公告——公开名号并领取完整首升大奖", "do": [
+          {"banner": "【全服公告：华国88大区666分区玩家{nick}成为全服首位三级载具拥有者！】"},
+          {"sys": "【全服公告奖励：求生币×100、副本替死玩偶×1、强者之心×1、任意站点选择卡×3、全自动收缩浴室×1、马桶×1、火系红色晶石×1、初/中/高级载具修复卡×3、小型群主卡×1！】"},
+          {"stat": {"coins": 100}},
+          {"give": {
+            "substitute_doll": 1, "heart_of_strong": 1, "any_station_card": 3,
+            "auto_bathroom": 1, "toilet": 1, "fire_crystal": 1,
+            "repair_card_low": 3, "repair_card_mid": 3, "repair_card_high": 3,
+            "small_group_card": 1
+          }},
+          {"part": "crystal"},
+          {"narr": "戚许在车载收缩浴室舒舒服服洗了个热水澡，一口闷下苦到皱眉的【强者之心】——三维属性各+5！"},
+          {"stat": {"str": 5, "con": 5, "agi": 5, "health": 15, "fatigue": -20}},
+          {"take": {"heart_of_strong": 1}, "quiet": true}
+        ]},
+        {"t": "选择低调隐藏——匿名播报，只领基础首升奖励", "do": [
+          {"sys": "【全服匿名播报：某神秘玩家成为全服首位三级载具拥有者！】"},
+          {"sys": "【匿名首升奖励：求生币×50、全自动收缩浴室×1、马桶×1、火系红色晶石×1、初级载具修复卡×2、小型群主卡×1。】"},
+          {"stat": {"coins": 50}},
+          {"give": {
+            "auto_bathroom": 1, "toilet": 1, "fire_crystal": 1,
+            "repair_card_low": 2, "small_group_card": 1
+          }},
+          {"part": "crystal"},
+          {"narr": "戚许在车载收缩浴室洗去一身疲惫，换上干净衣服，神清气爽。"},
+          {"stat": {"health": 10, "fatigue": -15}},
+          {"think": "少拿几件稀有道具换来隐藏身份，保护期结束后也能少惹不少眼红的麻烦。"}
+        ]}
+      ]},
+      {"say": "qiuqiu", "t": "玩家您好，我是求生游戏高端玩家专属助手球球！以后报时、查聊天、搜物资都可以找我哦！"},
+      {"narr": "紧接着，戚许激活【小型群主卡】，把中华小当家、战狼009、元气少女锅得缸、浪里老白龙、首席漂亮官全部拉进了 9 人核心小群。"},
+      {"pm": "mofa", "t": "大佬别拉我了……我抢银箱子中了毒，换不起药，怕头像变黑扫了大家的兴……"},
+      {"choice": [
+        {"t": "立刻发去一颗【解毒丸】救下退役魔法少男！", "do": [
+          {"if": "has('antidote_pill')", "then": [{"take": {"antidote_pill": 1}, "quiet": true}]},
+          {"mem": "mofa", "k": "saved", "v": true},
+          {"favor": "mofa", "d": 50},
+          {"log": "mofa", "t": "第7天夜：赠送解毒丸救其一命，拉入核心小群"},
+          {"pm": "mofa", "t": "哈哈！大佬我又回来了！呜呜呜，真的太感谢你了，以后我绝对跟你一条心！"},
+          {"chat": "group", "from": "mofa", "t": "大家好！我差点就挂了，全靠旋风大佬一颗解毒丸把我从鬼门关拉回来！"}
+        ]},
+        {"t": "尊重她的选择", "do": []}
+      ]},
+      {"chat": "group", "from": "me", "t": "小群用来互通有无，另外提醒大家：接下来可能要大幅降温，提前备好棉衣。"},
+      {"chat": "group", "from": "zhanlang009", "t": "感谢大佬！明天保护期结束，大家各自保重！"},
+      {"goto": "d7_ending"}
+    ],
+    "d7_ending": [
+      {"time": "24:00"},
+      {"sys": "【嘿，亲爱的玩家们，恭喜你们成功通过了 7 天新手保护期！】"},
+      {"sys": "【咯咯咯咯~但是！美好的日子即将结束，真正血腥暴力的求生游戏正式开始！淘汰即是死亡！】"},
+      {"sys": "【接下来公布华国88大区666分区新手保护期排行榜——】"},
+      {"leaderboard": true},
+      {"sys": "【第 1 名：{nick}（累计里程：{km_total} 公里）（资产价值评分：15.7）！】"},
+      {"sys": "【恭喜获得榜一奖励：求生币×10、大力丸×1、生活套餐×1、四件套×2、全套火锅带电磁炉×1、卫生纸×20、二锅头×1、载具升级卡碎片×5、电池×10！】"},
+      {"stat": {"coins": 10}},
+      {"give": {
+        "strength_pill": 1, "daily_seasoning_pack": 1, "bedding_set": 2,
+        "hotpot_full_set": 1, "toilet_paper": 20, "erguotou": 1,
+        "vehicle_card_shard": 5, "battery": 10
+      }},
+      {"quest": "d7_main", "done": "rank1"},
+      {"if": "flag('lv3_standard')", "then": [
+        {"think": "第一阶段七天新手保护期圆满通关。全包三级电动厢车、满格物资、核心小群、榜一断层第一——这一世，我要一直走到公路尽头！"}
+      ], "else": [
+        {"think": "第一阶段七天新手保护期圆满通关。三级粉嫩垃圾车、满格物资、核心小群、榜一断层第一——这一世，我要一直走到公路尽头！"}
+      ]},
+      {"ending": "phase1"}
+    ]
+  },
+  "triggers": [
+    {"id": "d7_morning", "when": {"on": "morning"}, "scene": "intro"},
+    {"id": "d7_green", "when": {"km": 8}, "scene": "d7_green_order"},
+    {"id": "d7_gas", "when": {"km": 20}, "scene": "d7_gas_station"},
+    {"id": "d7_shop", "when": {"km": 42}, "scene": "d7_monster_shop"},
+    {"id": "d7_prep", "when": {"km": 68}, "scene": "d7_lv3_prep"},
+    {"id": "d7_night", "when": {"on": "night"}, "scene": "d7_night"}
+  ]
+}

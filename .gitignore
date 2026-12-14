@@ -1,0 +1,14 @@
+# Only the game source and the web build tooling are published.
+# Novel text, Blender sources, renders, the engine copy and tool binaries stay local.
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/game/
+!/tools/
+/tools/*
+!/tools/build_web.sh
+!/README.md
+
+game/.godot/
+*.tmp

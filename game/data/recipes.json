@@ -1,0 +1,12 @@
+{
+  "repair_solar": {"in": {"solar_charger_broken": 1, "iron_wire": 8, "electric_wire": 1, "rubber": 2}, "out": {"solar_charger": 1}},
+  "card_lv2": {"in": {"vehicle_card_shard": 6}, "out": {"vehicle_upgrade_card_lv2": 1}},
+  "cook_noodles": {"if": "has('cooking_pot')", "in": {"dried_noodles": 1, "mineral_water": 1}, "out": {"cooked_noodles": 1}},
+  "boil_water": {"if": "has('cooking_pot')", "in": {"muddy_water": 1}, "out": {"mineral_water": 1}},
+  "sanitary_pad": {"if": "has('sanitary_pad_bp')", "in": {"cotton": 1, "cloth": 1, "toilet_paper": 1}, "out": {"sanitary_pad": 1}},
+  "cotton_coat": {"if": "has('cotton_coat_bp')", "in": {"cotton": 2, "cloth": 1}, "out": {"rose_cotton_coat": 1}},
+  "condenser": {"if": "has('condenser_bp')", "in": {"iron_sheet": 3, "glass": 2, "electric_wire": 1, "plastic": 2}, "out": {"condenser": 1}},
+  "green_set": {"if": "count('green_fur') >= 20", "in": {"green_fur": 30, "green_cloth": 3}, "out": {"green_set": 1}},
+  "iron_sheet": {"in": {"iron_block": 2}, "out": {"iron_sheet": 1}},
+  "rebar": {"in": {"iron_block": 3}, "out": {"rebar": 1}}
+}

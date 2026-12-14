@@ -1,0 +1,15 @@
+[remap]
+
+importer="retro_iso.palette"
+type="Resource"
+uid="uid://l2orapggjuvq"
+path="res://.godot/imported/crypt32.gpl-43e9ace1a56d7fb42d35dab90fe4149b.res"
+
+[deps]
+
+source_file="res://addons/retro_iso/palettes/crypt32.gpl"
+dest_files=["res://.godot/imported/crypt32.gpl-43e9ace1a56d7fb42d35dab90fe4149b.res"]
+
+[params]
+
+lut_size=32

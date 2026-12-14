@@ -1,0 +1,613 @@
+{
+  "random": [
+    {
+      "id": "box_wood_r",
+      "w": 10,
+      "spawn": {
+        "spawn": "box",
+        "sub": "wood",
+        "side": "right"
+      }
+    },
+    {
+      "id": "box_wood_l",
+      "w": 5,
+      "spawn": {
+        "spawn": "box",
+        "sub": "wood",
+        "side": "left"
+      }
+    },
+    {
+      "id": "box_bronze",
+      "w": 1.2,
+      "min_day": 2,
+      "spawn": {
+        "spawn": "box",
+        "sub": "bronze",
+        "side": "right"
+      }
+    },
+    {
+      "id": "empty",
+      "w": 9
+    },
+    {
+      "id": "nails",
+      "w": 2,
+      "spawn": {
+        "spawn": "nails",
+        "lane": 2,
+        "prompt": "捡",
+        "loot": {
+          "nail": 10
+        }
+      }
+    },
+    {
+      "id": "wreck",
+      "w": 1.5,
+      "spawn": {
+        "spawn": "wreck",
+        "side": "far_right",
+        "name": "路边残骸",
+        "prompt": "翻找",
+        "loot": {
+          "iron_block": 2,
+          "plastic": 1
+        },
+        "sub": "burnt_car"
+      }
+    },
+    {
+      "id": "wreck_bike",
+      "w": 0.8,
+      "spawn": {
+        "spawn": "wreck",
+        "side": "far_left",
+        "name": "翻倒的自行车",
+        "prompt": "拆",
+        "loot": {
+          "rubber": 1,
+          "iron_wire": 2
+        }
+      }
+    },
+    {
+      "id": "light",
+      "w": 1.2,
+      "min_day": 2,
+      "spawn": {
+        "spawn": "light",
+        "red": 8,
+        "green": 10,
+        "state": "red"
+      }
+    },
+    {
+      "id": "obs_rubble1",
+      "w": 0.8,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "rubble",
+        "lane": 1
+      }
+    },
+    {
+      "id": "obs_rubble2",
+      "w": 0.8,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "rubble",
+        "lane": 2
+      }
+    },
+    {
+      "id": "obs_tree1",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "tree",
+        "lane": 1
+      }
+    },
+    {
+      "id": "obs_tree2",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "tree",
+        "lane": 2
+      }
+    },
+    {
+      "id": "obs_barrier1",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "barrier",
+        "lane": 1
+      }
+    },
+    {
+      "id": "obs_barrier2",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "barrier",
+        "lane": 2
+      }
+    },
+    {
+      "id": "obs_cones1",
+      "w": 0.6,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "cones",
+        "lane": 1
+      }
+    },
+    {
+      "id": "obs_cones2",
+      "w": 0.6,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "cones",
+        "lane": 2
+      }
+    },
+    {
+      "id": "obs_crates1",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "crates",
+        "lane": 1,
+        "prompt": "翻找",
+        "loot": {
+          "wood_block": 2,
+          "plastic": 1
+        }
+      }
+    },
+    {
+      "id": "obs_crates2",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "crates",
+        "lane": 2,
+        "prompt": "翻找",
+        "loot": {
+          "wood_block": 2,
+          "plastic": 1
+        }
+      }
+    },
+    {
+      "id": "obs_car1",
+      "w": 0.45,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "car",
+        "lane": 1,
+        "name": "锈蚀的轿车",
+        "prompt": "翻找",
+        "loot": {
+          "iron_block": 2,
+          "glass": 1,
+          "rubber": 1
+        }
+      }
+    },
+    {
+      "id": "obs_car2",
+      "w": 0.45,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "car",
+        "lane": 2,
+        "name": "锈蚀的轿车",
+        "prompt": "翻找",
+        "loot": {
+          "iron_block": 2,
+          "glass": 1,
+          "rubber": 1
+        }
+      }
+    },
+    {
+      "id": "obs_bus",
+      "w": 0.35,
+      "min_day": 3,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "bus",
+        "name": "侧翻的大巴",
+        "l": -0.5
+      }
+    },
+    {
+      "id": "obs_pothole1",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "pothole",
+        "lane": 1
+      }
+    },
+    {
+      "id": "obs_pothole2",
+      "w": 0.5,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "pothole",
+        "lane": 2
+      }
+    },
+    {
+      "id": "obs_oil1",
+      "w": 0.35,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "oil",
+        "lane": 1
+      }
+    },
+    {
+      "id": "obs_oil2",
+      "w": 0.35,
+      "min_day": 1,
+      "spawn": {
+        "spawn": "obs",
+        "sub": "oil",
+        "lane": 2
+      }
+    },
+    {
+      "id": "parallel",
+      "w": 3,
+      "min_day": 3,
+      "spawn": {
+        "spawn": "parallel"
+      }
+    }
+  ],
+  "box_monster": {
+    "wood": 0.15,
+    "bronze": 0.25,
+    "silver": 0.5
+  },
+  "box_monsters": {
+    "wood": [
+      "rat",
+      "thorn_ball",
+      "bald_rat"
+    ],
+    "bronze": [
+      "bald_rat",
+      "thorn_ball",
+      "big_eye"
+    ],
+    "silver": [
+      "white_head",
+      "boar",
+      "big_eye"
+    ]
+  },
+  "box_loot": {
+    "wood": [
+      {
+        "id": "mineral_water",
+        "w": 6
+      },
+      {
+        "id": "domestic_water",
+        "w": 4
+      },
+      {
+        "id": "whole_wheat_bread",
+        "w": 3
+      },
+      {
+        "id": "compressed_biscuit",
+        "w": 4,
+        "max": 2
+      },
+      {
+        "id": "iron_block",
+        "w": 5,
+        "max": 3
+      },
+      {
+        "id": "nail",
+        "w": 4,
+        "min": 5,
+        "max": 10
+      },
+      {
+        "id": "cloth",
+        "w": 2
+      },
+      {
+        "id": "duck_feather",
+        "w": 2,
+        "max": 3
+      },
+      {
+        "id": "wood_block",
+        "w": 3,
+        "max": 3
+      },
+      {
+        "id": "rubber",
+        "w": 2
+      },
+      {
+        "id": "plastic",
+        "w": 2
+      },
+      {
+        "id": "glass",
+        "w": 2
+      },
+      {
+        "id": "battery",
+        "w": 1
+      },
+      {
+        "id": "vehicle_card_shard",
+        "w": 0.8
+      },
+      {
+        "id": "screw",
+        "w": 2,
+        "max": 5
+      },
+      {
+        "id": "towel",
+        "w": 1
+      },
+      {
+        "id": "tableware",
+        "w": 1
+      }
+    ],
+    "bronze": [
+      {
+        "id": "space_stone_basic",
+        "w": 1
+      },
+      {
+        "id": "metal",
+        "w": 3,
+        "max": 3
+      },
+      {
+        "id": "iron_block",
+        "w": 4,
+        "max": 5
+      },
+      {
+        "id": "battery",
+        "w": 2,
+        "max": 2
+      },
+      {
+        "id": "self_heating_rice",
+        "w": 2
+      },
+      {
+        "id": "instant_noodles",
+        "w": 3,
+        "max": 2
+      },
+      {
+        "id": "vehicle_card_shard",
+        "w": 1.5
+      },
+      {
+        "id": "electric_wire",
+        "w": 2
+      },
+      {
+        "id": "rebar",
+        "w": 2,
+        "max": 2
+      },
+      {
+        "id": "smoke_bomb",
+        "w": 1
+      }
+    ],
+    "silver": [
+      {
+        "id": "meat_bun",
+        "w": 3,
+        "max": 4
+      },
+      {
+        "id": "self_heating_hotpot",
+        "w": 2,
+        "max": 2
+      },
+      {
+        "id": "metal",
+        "w": 3,
+        "max": 5
+      },
+      {
+        "id": "gasoline",
+        "w": 2,
+        "max": 3
+      },
+      {
+        "id": "silver_block",
+        "w": 1
+      },
+      {
+        "id": "battery",
+        "w": 2,
+        "max": 3
+      }
+    ]
+  },
+  "market": [
+    {
+      "give": {
+        "battery": 2
+      },
+      "want": {
+        "compressed_biscuit": 2
+      },
+      "note": "急，电车党看过来"
+    },
+    {
+      "give": {
+        "glass": 3
+      },
+      "want": {
+        "mineral_water": 1
+      }
+    },
+    {
+      "give": {
+        "iron_block": 4
+      },
+      "want": {
+        "meat_bun": 1
+      }
+    },
+    {
+      "give": {
+        "nail": 15
+      },
+      "want": {
+        "compressed_biscuit": 1
+      }
+    },
+    {
+      "give": {
+        "rubber": 2
+      },
+      "want": {
+        "mineral_water": 1
+      }
+    },
+    {
+      "give": {
+        "plastic": 3
+      },
+      "want": {
+        "whole_wheat_bread": 1
+      }
+    },
+    {
+      "give": {
+        "wood_block": 5
+      },
+      "want": {
+        "compressed_biscuit": 1
+      }
+    },
+    {
+      "give": {
+        "electric_wire": 1
+      },
+      "want": {
+        "mineral_water": 2,
+        "compressed_biscuit": 2
+      },
+      "note": "至少能吃饱一顿饭"
+    },
+    {
+      "give": {
+        "vehicle_card_shard": 1
+      },
+      "want": {
+        "gasoline": 1
+      },
+      "min_day": 2,
+      "note": "碎片换汽油"
+    },
+    {
+      "give": {
+        "gasoline": 1
+      },
+      "want": {
+        "compressed_biscuit": 6
+      },
+      "min_day": 3
+    },
+    {
+      "give": {
+        "rebar": 2
+      },
+      "want": {
+        "instant_noodles": 1
+      },
+      "min_day": 3
+    },
+    {
+      "give": {
+        "ev_headlight": 1
+      },
+      "want": {
+        "compressed_biscuit": 5,
+        "mineral_water": 2
+      },
+      "min_day": 4,
+      "note": "拆电动车剩的车灯"
+    },
+    {
+      "give": {
+        "cotton": 3
+      },
+      "want": {
+        "self_heating_rice": 1
+      },
+      "min_day": 5
+    },
+    {
+      "give": {
+        "metal": 2
+      },
+      "want": {
+        "meat_bun": 2
+      },
+      "min_day": 2
+    },
+    {
+      "give": {
+        "towel": 1
+      },
+      "want": {
+        "compressed_biscuit": 1
+      }
+    },
+    {
+      "give": {
+        "cigarettes": 1
+      },
+      "want": {
+        "mineral_water": 2
+      },
+      "note": "烟，懂的来"
+    }
+  ]
+}

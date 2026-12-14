@@ -1,0 +1,39 @@
+{
+  "junkyard": {
+    "name": "垃圾站", "keeper": "elephant", "bg": "#3a3a26", "scrap": true,
+    "greet": [{"say": "elephant", "t": "垃圾站欢迎你。能翻到什么，看你自己的本事。"}],
+    "services": [
+      {"t": "爬上垃圾山翻找（1小时）", "do": [
+        {"narr": "先用长棍扒拉，再用光屏扫描，最后干脆爬了上去。"},
+        {"time_add": 60},
+        {"give": {"iron_block": 3, "plastic": 2, "rubber": 1, "screw": 6, "glass": 1, "iron_wire": 2}},
+        {"sys": "【恭喜获得铁块×3、塑料×2、橡胶×1、废旧螺丝×6、玻璃×1、铁丝×2】"}
+      ]}
+    ],
+    "buy_kinds": ["material"], "sell_rate": 0.5
+  },
+  "gas": {
+    "name": "加油站", "keeper": "fox_purple", "bg": "#2a2440",
+    "greet": [{"say": "fox_purple", "t": "Hey，有什么要购买的吗？穷鬼勿扰哦。"}],
+    "shop": [
+      {"id": "boost_pack_low", "price": 2},
+      {"id": "boost_pack_mid", "price": 5},
+      {"id": "boost_pack_high_1h", "price": 8},
+      {"id": "battery", "price": 0.5, "n": 2}
+    ]
+  },
+  "monster_shop": {
+    "name": "怪物商店", "keeper": "fox_white", "bg": "#3a2630",
+    "greet": [{"say": "fox_white", "t": "尊贵的客人您好，我就说今天早上听见喜鹊叫了，原来是你要大驾光临。"}],
+    "shop": [
+      {"id": "kfc_bucket", "price": 0.2, "n": 10},
+      {"id": "vehicle_upgrade_card_lv3", "price": 2},
+      {"id": "shrink_capsule", "price": 5},
+      {"id": "cotton_coat_bp", "price": 0.5},
+      {"id": "super_medkit", "price": 1},
+      {"id": "wagyu_pizza", "price": 0.5, "n": 10},
+      {"id": "pink_chainsaw", "price": 2},
+      {"id": "bag_stasis_slot", "price": 1, "n": 10}
+    ]
+  }
+}

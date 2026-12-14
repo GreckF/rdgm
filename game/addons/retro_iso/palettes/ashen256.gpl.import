@@ -1,0 +1,15 @@
+[remap]
+
+importer="retro_iso.palette"
+type="Resource"
+uid="uid://dl2rwn4thehl1"
+path="res://.godot/imported/ashen256.gpl-7860e1a7a603bbc31aa33a33afb7ed32.res"
+
+[deps]
+
+source_file="res://addons/retro_iso/palettes/ashen256.gpl"
+dest_files=["res://.godot/imported/ashen256.gpl-7860e1a7a603bbc31aa33a33afb7ed32.res"]
+
+[params]
+
+lut_size=32

@@ -1,0 +1,12 @@
+{
+  "scenes": {
+    "ending": [
+      {"sys": "【24:00，七天新手保护期已结束。】"},
+      {"leaderboard": true},
+      {"ending": "phase1"}
+    ]
+  },
+  "endings": {
+    "phase1": {"title": "第一阶段 · 完", "sub": "新手保护期结束了。公路，才刚刚开始。"}
+  }
+}

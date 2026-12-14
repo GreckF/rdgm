@@ -1,0 +1,8 @@
+{
+  "stubborn": {"name": "犟种", "desc": "好的不选非得选赖的！驴都没你犟，佩戴后力量+5", "bonus": {"str": 5}},
+  "brave": {"name": "胆大鬼", "desc": "无论面对多么恐怖的怪物，你都不会感觉到太过害怕。", "bonus": {}},
+  "carefree": {"name": "没心没肺小盆友", "desc": "没心没肺，长命百岁，佩戴后力量、敏捷、体能各增加3点", "bonus": {"str": 3, "con": 3, "agi": 3}},
+  "freeloader": {"name": "白嫖怪", "desc": "红发怪物商人：免费白嫖一件商品；绿发：一件一折；紫发：全部五折。", "bonus": {}},
+  "executioner": {"name": "刽子手", "desc": "面对人类时，三项基本属性各+3", "bonus": {"str": 3, "con": 3, "agi": 3}, "vs": "human"},
+  "green_bane": {"name": "绿毛克星", "desc": "你真的好凶残好暴力哦。面对绿色怪物，三项基本属性各+10", "bonus": {"str": 10, "con": 10, "agi": 10}, "vs": "green"}
+}

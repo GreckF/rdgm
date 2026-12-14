@@ -1,0 +1,194 @@
+{
+  "day": 4,
+  "title": "平行公路与二级载具",
+  "km_required": 70,
+  "start_time": "06:00",
+  "scenes": {
+    "intro": [
+      {"sys": "【第 4 天开始，今日规定行驶公里数上涨为 70 公里！】"},
+      {"think": "比前三天涨了 20 公里，看来越往后要求越高。"},
+      {"quest": "d4_main"},
+      {"drive": true}
+    ],
+    "d4_niubi": [
+      {"narr": "前方一条平行公路斜斜并入主道，一辆灰扑扑的银色面包车猛地别到三轮车正前方刹停！"},
+      {"drive": false},
+      {"narr": "车窗降下，一个寸头男吊儿郎当地吹着口哨，头顶浮现昵称【牛逼plus】——正是昨晚被拉黑的白嫖怪。"},
+      {"say": "niubi_plus", "t": "你这车怪可爱啊，又不着急，难得见面，咱俩聊聊再走呗。"},
+      {"say": "niubi_plus", "t": "你要是不下车，我可就把你的车给砸了啊？要不哥哥赏你一个香吻换你两桶泡面？"},
+      {"think": "饿了一天想抢劫？正好拿你试试开山刀。"},
+      {"choice": [
+        {"t": "佯装害怕示弱，等他凑近翻身挥刀反杀", "do": [
+          {"me": "别砸车！我给你拿泡面！"},
+          {"narr": "寸头男得意地凑到车斗边，戚许猛然抽刀翻身，寒光一闪——干脆利落！"},
+          {"sys": "【恭喜玩家获得新的游戏称号〖刽子手〗！佩戴后面对人类玩家，综合战斗力+3！】"},
+          {"title": "executioner"},
+          {"narr": "戚许将尸体拖进路边黑雾，把面包车搜刮一空，又拿出废品回收工工作证对准车身一扫。"},
+          {"sys": "【废品回收工你好，检测三手银色面包车磨损度55％，鉴定价格为89求生币，是否确定出售？】"},
+          {"stat": {"coins": 89}},
+          {"give": {
+            "cigarettes": 1, "lighter": 1, "compressed_biscuit": 6, "small_bread": 7,
+            "spicy_konjac": 11, "honeysuckle_juice": 3, "mineral_water": 7,
+            "fever_medicine": 2, "repair_card_low": 1, "ev_headlight": 1,
+            "black_tape": 6, "vehicle_card_shard": 2
+          }},
+          {"quest": "d4_main", "done": "pvp1"},
+          {"think": "89求生币、两块升级碎片、两粒退烧药、电动车车灯……果然同类比怪物肥多了。"}
+        ]},
+        {"t": "猛拧油门绕开面包车全速冲走", "do": [
+          {"narr": "戚许贴着路肩极限超车甩开了面包车，对方在后面破口大骂。"},
+          {"stat": {"fatigue": 5}}
+        ]}
+      ]},
+      {"drive": true}
+    ],
+    "d4_lizhi": [
+      {"narr": "没开出多远，一辆黑色电动车缓缓并排行驶上来。骑车男子戴着眼镜和黑棒球帽，后座绑着一个超大编织袋。"},
+      {"drive": false},
+      {"say": "li_zhi", "t": "你好啊，我叫李智！总算见到个人了，三天了！"},
+      {"say": "li_zhi", "t": "我有个好友昨天没跑满公里数，头像直接变黑了，可吓人了。"},
+      {"think": "他电动车右侧挡泥板上有干涸的血迹……装好人呢。"},
+      {"narr": "戚许佯装告辞转身，眼角余光寒芒一闪——李智果然从袖口抽出匕首直刺后心！"},
+      {"choice": [
+        {"t": "顺势反扣手腕，把毒匕首送回他自己胸口", "do": [
+          {"narr": "戚许早有防备，反手一扣一折，匕首精准刺进李智胸口！他全身瞬间青紫，不到三秒便没了气息。"},
+          {"sys": "【恭喜触发双杀奖励！新手保护期半小时内连杀两人，特奖励白银物资箱×1！】"},
+          {"give": {"poison_dagger": 1, "sportswear": 2, "vehicle_card_shard": 1}},
+          {"narr": "工作证扫描李智的电动车，回收换得 11 求生币，账户正好凑满 100 求生币！"},
+          {"stat": {"coins": 11}},
+          {"quest": "d4_main", "done": "pvp2"},
+          {"think": "被毒药泡过的匕首（倒计时112小时）、白银箱、最后一块升级碎片——6 块碎片齐了！"}
+        ]}
+      ]},
+      {"drive": true}
+    ],
+    "d4_upgrade_lv2": [
+      {"narr": "六块载具升级卡碎片在光屏中融合成一张完整的【二级载具升级卡】，所需材料也已备齐！"},
+      {"choice": [
+        {"t": "立刻升级二级载具！", "do": [
+          {"if": "count('vehicle_card_shard') >= 6", "then": [{"take": {"vehicle_card_shard": 6}, "quiet": true}]},
+          {"narr": "粉白光芒笼罩三轮车约一分钟，车斗整整大了一倍，上方支起了带蕾丝边的遮阳挡雨车篷！"},
+          {"vehicle": "tri2", "look": "pink", "fx": true},
+          {"sys": "【恭喜成为全区第1个升级二级载具的玩家！已解锁制作台分解功能！请问是否进行全区公告？】"},
+          {"ask": "全区公告并领取首升奖励？", "yes": "公告", "no": "低调", "then": [
+            {"banner": "【全区公告：玩家{nick}成为全区首个升级二级载具的玩家！】"},
+            {"sys": "【恭喜获得三色属性药丸×1（体质、力量、敏捷各+2）！】"},
+            {"give": {"tri_color_pills": 1}},
+            {"stat": {"str": 2, "con": 2, "agi": 2}},
+            {"take": {"tri_color_pills": 1}, "quiet": true},
+            {"think": "一口嚼下三色药丸，浑身轻快不少，车速也提到了 70 公里每小时！"}
+          ]},
+          {"quest": "d4_main", "done": "lv2"}
+        ]},
+        {"t": "稍后再在背包/载具页手动升级", "do": [
+          {"give": {"vehicle_upgrade_card_lv2": 1}},
+          {"quest": "d4_main", "done": "lv2"}
+        ]}
+      ]}
+    ],
+    "d4_trades": [
+      {"pm": "guodegang", "t": "大佬，我没找到载具升级卡，但找到了一个电机扩容卡，至少两份泡面才换哦！"},
+      {"choice": [
+        {"t": "发 2 盒泡面 + 1 块压缩饼干换电机扩容卡", "do": [
+          {"if": "count('instant_noodles') >= 2", "then": [{"take": {"instant_noodles": 2}, "quiet": true}]},
+          {"if": "has('compressed_biscuit')", "then": [{"take": {"compressed_biscuit": 1}, "quiet": true}]},
+          {"give": {"motor_expand_card": 1}},
+          {"part": "batteries"},
+          {"log": "guodegang", "t": "第4天：泡面+饼干换了电机扩容卡（可同时放4块电池）"},
+          {"favor": "guodegang", "d": 10},
+          {"pm": "guodegang", "t": "不客气，你也给我报酬了，还是我赚了！"}
+        ]},
+        {"t": "先不换", "do": []}
+      ]},
+      {"chat": "hall", "from": "zhanlang009", "t": "急需退烧药，可用食物、武器、图纸各种物资交换！"},
+      {"choice": [
+        {"t": "私聊战狼009：1 退烧药+食物水换【卫生巾图纸+初级凝水器】", "if": "has('fever_medicine')", "do": [
+          {"take": {"fever_medicine": 1}},
+          {"give": {"sanitary_pad_bp": 1, "condenser": 1}},
+          {"part": "condenser"},
+          {"friend": "zhanlang009"},
+          {"log": "zhanlang009", "t": "第4天：退烧药换了卫生巾图纸与初级全自动凝水器"},
+          {"favor": "zhanlang009", "d": 15},
+          {"pm": "zhanlang009", "t": "爽快，成交！凝水器每天自动出饮用水和生活用水，很实用。"}
+        ]},
+        {"t": "留着退烧药", "do": []}
+      ]},
+      {"if": "has('cigarettes')", "then": [
+        {"pm": "langli", "t": "你的香烟卖出去了没？我拿全套洗护套装换，够意思兄弟给个好友位？"},
+        {"choice": [
+          {"t": "用半盒华子换洗护套装并加好友", "do": [
+            {"take": {"cigarettes": 1}},
+            {"give": {"toiletries_set": 1}},
+            {"friend": "langli"},
+            {"log": "langli", "t": "第4天：半盒华子换了全套洗护套装"},
+            {"favor": "langli", "d": 10},
+            {"pm": "langli", "t": "够意思兄弟！以后有烟有酒记得找我！"}
+          ]},
+          {"t": "先留着", "do": []}
+        ]}
+      ]}
+    ],
+    "d4_km70": [
+      {"quest": "d4_main", "done": "km70"},
+      {"toast": "今日 70 公里任务已完成！"}
+    ],
+    "d4_night": [
+      {"narr": "夜幕降临，戚许把白天沿路收集的废木板、破箱残片和带银饰边的箱盖放进制作台分解，收获木块×16、银块×2。"},
+      {"give": {"wood_block": 16, "silver_block": 2}},
+      {"narr": "接着轮到今晚的重头戏——双杀奖励的白银物资箱！戚许握紧开山刀，用刀尖挑开箱盖！"},
+      {"narr": "呼哧一声，一头三百斤重的大野猪低着头红着眼直冲出来！"},
+      {"battle": "boar", "first_strike": true, "then": [
+        {"narr": "野猪只会直线猛冲，戚许横向一闪反手将开山刀狠狠钉入其额心，三百斤野猪轰然倒地！"},
+        {"sys": "【死去的野猪：哇塞，这只猪猪足足有300斤呢，刚死哦，血还是热的呢，无毒可食用，可加工。】"},
+        {"give": {"wild_boar_carcass": 1}},
+        {"quest": "d4_main", "done": "boar"},
+        {"goto": "d4_silver2"}
+      ], "lose": [
+        {"narr": "被野猪顶得一阵生疼，好在它最终退回了黑暗中。"},
+        {"goto": "d4_silver2"}
+      ]}
+    ],
+    "d4_silver2": [
+      {"narr": "另一只白银箱里满是大包实用物资：棉花×10、面粉、五常大米、铁丝×10、布料×3、白糖×6、烟雾弹×2、防弹衣、八宝粥×10、防疲劳墨镜！"},
+      {"give": {
+        "cotton": 10, "flour": 1, "wuchang_rice": 1, "iron_wire": 10, "cloth": 3,
+        "white_sugar": 6, "smoke_bomb": 2, "bulletproof_vest": 1,
+        "eight_treasure_porridge": 10, "anti_fatigue_sunglasses": 1
+      }},
+      {"if": "has('wild_boar_carcass')", "then": [
+        {"pm": "zhonghua", "t": "大佬千万别分解！野猪给我！再加上白糖和面粉，我给你做八道猪肉硬菜外加饺子！"},
+        {"take": {"wild_boar_carcass": 1, "white_sugar": 6, "flour": 1}, "quiet": true},
+        {"log": "zhonghua", "t": "第4天：把300斤野猪、面粉和白糖交给中华小当家定制八道硬菜"},
+        {"favor": "zhonghua", "d": 15}
+      ]},
+      {"narr": "戚许在制作台做好了 3 包卫生巾，又把二级车斗收拾得舒舒服服。"},
+      {"give": {"sanitary_pad": 3}, "quiet": true},
+      {"sys": "【光屏通知：明天上午 10:00 将开启首个一星副本挑战《速度与激情》，20人一组，新手保护期内无死亡惩罚（未达标将随机扣除 5 种资源），全区开放报名。】"},
+      {"choice": [
+        {"t": "直接点击报名，明早全力冲榜", "do": [
+          {"set": "d5_dungeon_signed"},
+          {"quest": "d4_main", "done": "signup"},
+          {"sys": "【报名成功！已为您锁定明日 10:00 一星副本《速度与激情》参赛名额。】"},
+          {"think": "新手保护期里的副本没有生命危险，二级三轮车速也够快，明天正好进去刷爆绿毛怪和积分！"}
+        ]},
+        {"t": "先仔细阅读副本规则与奖励细则，再确认报名", "do": [
+          {"sys": "【副本细则：1. 20人同组竞速，沿途击杀绿毛怪每只 +20 积分；2. 小组前 3 及大区榜首可获稀有载具升级碎片与中级背包扩容卡；3. 限时内抵达终点即视为通关，切勿超时滞留。】"},
+          {"think": "原来冲线只是保底，高分关键是沿途多撞杀绿毛怪！心里有底了，报名！"},
+          {"set": "d5_dungeon_signed"},
+          {"quest": "d4_main", "done": "signup"},
+          {"sys": "【报名成功！已为您锁定明日 10:00 一星副本《速度与激情》参赛名额。】"}
+        ]}
+      ]},
+      {"toast": "点击“扎营休息”进入第 5 天"}
+    ]
+  },
+  "triggers": [
+    {"id": "d4_morning", "when": {"on": "morning"}, "scene": "intro"},
+    {"id": "d4_niubi", "when": {"km": 14}, "scene": "d4_niubi"},
+    {"id": "d4_lizhi", "when": {"km": 24}, "scene": "d4_lizhi"},
+    {"id": "d4_lv2", "when": {"km": 38}, "scene": "d4_upgrade_lv2"},
+    {"id": "d4_trades", "when": {"km": 52}, "scene": "d4_trades"},
+    {"id": "d4_km70", "when": {"km": 70}, "scene": "d4_km70"},
+    {"id": "d4_night", "when": {"on": "night"}, "scene": "d4_night"}
+  ]
+}

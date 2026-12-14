@@ -1,0 +1,87 @@
+{
+  "day": 6,
+  "title": "退烧药、邀请函与折叠床垫",
+  "km_required": 70,
+  "start_time": "06:00",
+  "scenes": {
+    "intro": [
+      {"narr": "清晨六点整，戚许准时发车。新手保护期所剩无几，路上的气氛肉眼可见地紧张起来。"},
+      {"think": "前一世保护期结束那天，全区九千多人一天就死掉将近一百个……这两天必须把底牌全攒齐。"},
+      {"quest": "d6_main"},
+      {"sys": "【第 6 天开始，今日规定行驶 70 公里】"},
+      {"drive": true}
+    ],
+    "d6_box1": [
+      {"narr": "路肩上接连遇到三只木箱，戚许停下来逐一挑开——一瓶矿泉水、一根火腿肠，第三个箱子里窜出一窝吱吱乱叫的老鼠！"},
+      {"give": {"mineral_water": 1, "sausage": 1}},
+      {"quest": "d6_main", "done": "boxes"},
+      {"gift": {
+        "from": "zhonghua",
+        "items": {"chicken_wing_rice": 1, "chicken_wonton": 1},
+        "then": [
+          {"pm": "zhonghua", "t": "午饭鸡翅包饭，晚饭鸡汁小馄饨，趁热吃大佬！"},
+          {"favor": "zhonghua", "d": 5}
+        ]
+      }},
+      {"drive": true}
+    ],
+    "d6_km70": [
+      {"quest": "d6_main", "done": "km70"},
+      {"toast": "今日 70 公里任务已完成！"}
+    ],
+    "d6_night": [
+      {"narr": "夜里刚停好车，聊天大厅就刷出一条焦急的呼救。"},
+      {"chat": "hall", "from": "shouxi", "t": "救命啊，谁那有退烧药？我感觉我都快烧到80度了！愿出5个升级碎片+木桌+压缩饼干！"},
+      {"think": "5 个载具升级卡碎片！还可能藏着别的好东西。"},
+      {"choice": [
+        {"t": "私聊首席漂亮官：1 粒退烧药换 5 碎片 + 木桌 + 神秘粉色卡片", "if": "has('fever_medicine')", "do": [
+          {"pm": "shouxi", "t": "我有退烧药，不要压缩饼干，把你包里最值钱的那张粉色卡片加上。", "from_me": true},
+          {"pm": "shouxi", "t": "啥都没我命重要，你信我！这粉色卡片没写说明，但肯定是好东西，全给你！"},
+          {"take": {"fever_medicine": 1}},
+          {"give": {"vehicle_card_shard": 5, "wood_table": 1, "beauty_salon_invite": 1}},
+          {"friend": "shouxi"},
+          {"mem": "shouxi", "k": "saved_fever", "v": true},
+          {"log": "shouxi", "t": "第6天：1粒退烧药换了5碎片+木桌+美容院邀请函"},
+          {"favor": "shouxi", "d": 25},
+          {"sys": "【美容院邀请函：凭此粉色卡片可进入特殊站点美容院，全身按摩迅速清空疲劳并提升健康值。】"},
+          {"quest": "d6_main", "done": "shouxi"}
+        ]},
+        {"t": "留着退烧药自用", "do": []}
+      ]},
+      {"goto": "d6_mattress"}
+    ],
+    "d6_mattress": [
+      {"narr": "临睡前，光屏亮起一条陌生私聊——是甜甜圈。"},
+      {"pm": "tiantianquan", "t": "旋风哥哥，人家开到折叠床垫啦，但是受了伤呜呜呜需要人呼呼~"},
+      {"pm": "tiantianquan", "t": "只要是旋风哥哥你要，拿 4 个载具升级碎片换不过分吧？【卖萌自拍.jpg】"},
+      {"think": "四块碎片换一个床垫？还发自拍，蠢是会传染的。"},
+      {"choice": [
+        {"t": "直接拒绝并拉黑甜甜圈，托元气少女锅得缸代换", "do": [
+          {"pm": "tiantianquan", "t": "不换。", "from_me": true},
+          {"block": "tiantianquan"},
+          {"pm": "guodegang", "t": "帮我去把甜甜圈的折叠床垫换回来，用这把毒性退完的普通匕首。", "from_me": true},
+          {"if": "has('poison_dagger')", "then": [{"take": {"poison_dagger": 1}, "quiet": true}]},
+          {"if": "has('spicy_konjac')", "then": [{"take": {"spicy_konjac": 1}, "quiet": true}]},
+          {"if": "has('small_bread')", "then": [{"take": {"small_bread": 1}, "quiet": true}]},
+          {"pm": "guodegang", "t": "搞定！她等半天没人接单，一把匕首乖乖换了！折叠床垫给你发过去啦！"},
+          {"give": {"folding_mattress": 1}},
+          {"log": "guodegang", "t": "第6天：代为从甜甜圈处换回折叠床垫，付素毛肚和小面包酬劳"},
+          {"favor": "guodegang", "d": 10},
+          {"quest": "d6_main", "done": "mattress"},
+          {"narr": "按下展开键，1.2米×1.8米的柔软单人床垫稳稳铺满二级车斗。戚许躺上去，一夜无梦。"},
+          {"stat": {"health": 6, "fatigue": -30}}
+        ]},
+        {"t": "算了，继续睡瑜伽垫", "do": [
+          {"block": "tiantianquan"}
+        ]}
+      ]},
+      {"toast": "点击“扎营休息”迎接新手保护期最后一天！"}
+    ]
+  },
+  "triggers": [
+    {"id": "d6_morning", "when": {"on": "morning"}, "scene": "intro"},
+    {"id": "d6_box1", "when": {"km": 22}, "scene": "d6_box1"},
+    {"id": "d6_km70", "when": {"km": 70}, "scene": "d6_km70"},
+    {"id": "d6_night", "when": {"on": "night"}, "scene": "d6_night"}
+  ]
+}

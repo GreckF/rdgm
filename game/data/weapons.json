@@ -1,0 +1,12 @@
+{
+  "machete": {"name": "开山刀", "atk": 10, "range": 1.4, "desc": "沉手锋利，挑箱、劈砍都顺手。",
+    "upgrade": [{"iron_block": 2}, {"iron_block": 4, "nail": 10}, {"iron_block": 6, "metal": 2}, {"silver_block": 1, "metal": 4}, {"silver_block": 2, "metal": 6}]},
+  "dagger": {"name": "匕首", "atk": 7, "range": 1.0, "desc": "短小，出手快。",
+    "upgrade": [{"iron_block": 2}, {"iron_block": 3, "nail": 10}, {"metal": 3}, {"silver_block": 1}, {"silver_block": 2}]},
+  "poison_dagger": {"name": "淬毒匕首", "atk": 9, "range": 1.0, "desc": "刃上泛着绿光。",
+    "upgrade": [{"iron_block": 3}, {"metal": 2}, {"metal": 4}, {"silver_block": 1}, {"silver_block": 2}]},
+  "monkey_staff": {"name": "猴棍", "atk": 9, "range": 1.8, "desc": "长棍，够得远，扒拉垃圾也好用。",
+    "upgrade": [{"wood_block": 5}, {"wood_block": 8, "iron_wire": 4}, {"iron_block": 4, "black_tape": 1}, {"metal": 4}, {"silver_block": 2}]},
+  "pink_chainsaw": {"name": "粉红电锯", "atk": 22, "range": 1.5, "desc": "粉红与玫红相间，重得要命，一下下去就没了。",
+    "upgrade": [{"battery": 2, "iron_block": 4}, {"battery": 3, "metal": 4}, {"battery": 4, "silver_block": 1}, {"battery": 5, "silver_block": 2}, {"battery": 6, "silver_block": 3}]}
+}
